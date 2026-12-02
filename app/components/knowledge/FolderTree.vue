@@ -9,10 +9,23 @@ const props = defineProps<{
   currentDocumentId?: string
 }>()
 const tree = computed(() => buildFolderTree(props.folders, props.documents))
+const root = ref<HTMLElement>()
+
+async function scrollActiveIntoView() {
+  if (!import.meta.client) return
+  await nextTick()
+  const active = root.value?.querySelector<HTMLElement>(
+    '.tree-document.active, .tree-row.active',
+  )
+  active?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+}
+
+onMounted(scrollActiveIntoView)
+watch([() => props.currentFolderId, () => props.currentDocumentId], scrollActiveIntoView)
 </script>
 
 <template>
-  <ul class="folder-tree" aria-label="知识文件夹">
+  <ul ref="root" class="folder-tree" aria-label="知识文件夹">
     <FolderTreeItem
       v-for="node in tree"
       :key="node.id"

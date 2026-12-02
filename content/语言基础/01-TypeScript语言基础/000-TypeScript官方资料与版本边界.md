@@ -87,9 +87,9 @@ flowchart TD
 
 ## 5. Freshness metadata
 
-- `last_verified`: `2026-09-25`
-- `version_scope`: `TypeScript 7.0；兼顾 6.0 与 5.x 迁移`
-- `source_type`: `TypeScript 官方文档、官方博客`
+- `last_verified`: `2026-12-02`
+- `version_scope`: `TypeScript 7.0（Go 原生编译器）与 7.1 Beta；兼顾 6.0 过渡版与 5.x 迁移`
+- `source_type`: `TypeScript 官方文档、Microsoft Developer Blogs`
 - `stability`: `fast-moving`
 
 ## 想试 7.1，先检查运行环境

@@ -49,15 +49,21 @@ allow = policy(subject, tool, normalized_arguments, session, environment)
 
 权限决策要进入 trace，包括命中的规则、请求范围和最终决定。
 
-## 3. 幂等键
+## 3. 幂等键：超时重发时，为什么不能直接再写一遍
 
-非幂等工具遇到超时时，系统不知道动作是否已发生。为创建订单、发消息、触发部署等动作加入幂等键：
+在知识库助手里，用户查完 MCP 协议变化后，让助手把核验结果存成一条团队笔记（`save_note`）。服务端其实已经把这条笔记写进了存储，但在返回响应前网络断了，助手这边等到超时报错。此时助手只知道“没收到回执”，并不知道刚才那次写入到底成没成——如果它顺手再调一次 `save_note`，笔记列表里就会出现两条一模一样的记录。
+
+先动手看清这个现象：在仓库根目录运行 `npm run test:agent-loop`，看 `examples/agent-loop/cited-qa.test.mjs` 的第 5 条测试。测试先用 `simulateResponseTimeout: true` 触发“写库成功但响应超时”，确认库里已有 1 条记录；接着拿同一个 `idempotencyKey`（例如 `task-1:save-mcp`）重新提交，检查库里仍然只有 1 条记录且回执标记 `replayed: true`；最后拿同一个键但偷偷改掉标题，确认服务端直接返回 `idempotency_conflict` 拒绝覆盖。
+
+把这种“同一逻辑动作带同一个稳定编号，重复到达时返回既有结果、不重复执行副作用”的机制叫做**业务幂等键（Idempotency Key）**：
 
 ```text
 idempotency_key = hash(session_id + task_id + logical_action)
 ```
 
-重试时复用同一个键。若外部服务不支持幂等键，执行前后分别查询状态，或在本地写入 outbox 记录。
+重试时必须复用同一个键，不能每次重试随机生成新 UUID。如果下游外部服务本身不支持幂等键，就必须在重试前先查询外部状态，或在本地写入带唯一键的 outbox 记录，不能把“超时”直接当成“未执行”。
+
+> **证据区分**：上述超时重放与冲突拒绝已在本仓库 `examples/agent-loop/cited-qa.test.mjs` 实测运行验证；服务端幂等与超时边界机制另参考 [AWS Builders' Library：Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-apis/)（2026-12-02 核验）。
 
 ## 4. 参数规范化
 

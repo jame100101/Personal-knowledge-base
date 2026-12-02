@@ -2,16 +2,21 @@
 import { RotateCcw, X, ZoomIn, ZoomOut } from 'lucide-vue-next'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { lockBodyScroll } from '~/utils/scroll-lock'
-import { renderMarkdown } from '~/utils/markdown'
+import { renderMarkdown, stripLeadingTitle } from '~/utils/markdown'
 
 const props = defineProps<{
   source: string
   diagramOnly?: boolean
   followFragment?: boolean
+  stripTitle?: string
 }>()
 const root = ref<HTMLElement>()
 const viewerDialog = ref<HTMLElement>()
-const rendered = computed(() => renderMarkdown(props.source))
+const rendered = computed(() =>
+  renderMarkdown(
+    props.stripTitle ? stripLeadingTitle(props.source, props.stripTitle) : props.source,
+  ),
+)
 const { theme } = useTheme()
 const { locale, t } = useLocale()
 const viewerOpen = ref(false)
@@ -986,19 +991,45 @@ watch([theme, locale], async () => {
   }
 }
 
+.markdown-body .table-wrap {
+  max-width: 100%;
+  margin: 1.5em 0;
+  overflow-x: auto;
+  border: 1px solid var(--kb-border);
+  border-radius: var(--kb-radius-md);
+  background: var(--kb-surface);
+}
 .markdown-body table {
   width: 100%;
+  margin: 0;
   border-collapse: collapse;
-  display: block;
-  max-width: 100%;
-  overflow-x: auto;
+  font-size: 0.92em;
+  line-height: 1.65;
 }
 .markdown-body th,
 .markdown-body td {
-  padding: 9px 12px;
-  border: 1px solid var(--kb-border);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--kb-border);
+  border-right: 1px solid var(--kb-border);
   text-align: left;
-  min-width: 110px;
+  vertical-align: top;
+  min-width: 120px;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.markdown-body th:last-child,
+.markdown-body td:last-child {
+  border-right: 0;
+}
+.markdown-body tr:last-child td {
+  border-bottom: 0;
+}
+.markdown-body th {
+  font-weight: 650;
+  white-space: nowrap;
+}
+.markdown-body td code {
+  white-space: nowrap;
 }
 .markdown-body pre,
 .markdown-body .code-group {

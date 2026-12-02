@@ -100,16 +100,16 @@ type TraceEvent = {
 
 Live replay 可能产生副作用，需要 mock、dry-run 或幂等环境。记录 prompt、model、temperature、tool schema 版本和代码 commit。
 
-## 4. 恢复
+## 4. 恢复：先记意图、再查状态，别闭眼重跑
 
-检查点应在状态和副作用之间建立清楚顺序：
+在知识库助手的「保存草稿 → 等待人工确认 → 外部发布」流程里，最怕的是崩溃正好发生在动作刚执行完、状态还没落盘的空档。检查点必须在状态与副作用之间排好顺序：
 
-1. 记录 intent；
-2. 执行带幂等键的动作；
-3. 查询并验证结果；
-4. 提交完成状态。
+1. 先记录意图（`intent`）和稳定的业务幂等键；
+2. 执行带幂等键的动作，保存已完成的中间状态（例如 `savedNoteId`）；
+3. 恢复时读取持久化检查点：若上一步状态未知，先查外部状态或用同一幂等键核对，不直接重跑副作用；
+4. 全部验收通过后再提交完成状态。
 
-恢复时遇到 intent 未完成，先查询外部状态，不直接重复动作。
+可以在本地运行 `npm run test:agent-loop` 验证 `runPublishWorkflowWithInterrupt`（见 `examples/agent-loop/cited-qa.test.mjs` 第 6 条测试），观察中断后从 `checkpoint` 恢复时草稿库记录数保持为 `1`。另需注意工具层面的默认追踪配置：2026-12-02 核对 [OpenAI Agents SDK Tracing 文档](https://openai.github.io/openai-agents-python/tracing/)，其默认开启按 `trace_id` 嵌套 Span 的追踪（记录生成、工具调用、交接与护栏检查），若项目有数据留存合规要求（如 Zero Data Retention），需显式关闭或改写导出目标。
 
 ## 5. ValidationResult
 

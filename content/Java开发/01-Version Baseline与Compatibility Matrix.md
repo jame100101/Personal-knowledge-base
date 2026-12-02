@@ -14,7 +14,7 @@
 
 2026-12-02 核对时，Spring Boot 4.2.0 的运行范围是 Java 17 至 27，要求 Spring Framework 7.1.0 或更高。课程继续用 JDK 25。要给现有应用升级，先列出它实际用了哪些 Spring 项目，再按下面的兼容表逐项对照。[Boot 系统要求](https://docs.spring.io/spring-boot/system-requirements.html)
 
-Spring Cloud 2026.0.0 的配套版本是 Boot 4.2.0。已有 Oakwood 项目也有另一条路：从 Cloud 2025.1.2 起，官方表格增加了对 Boot 4.1.x 的支持。第三方组件要单独核对。例如 Spring AI 2.0.x 的文档列出 Boot 4.0.x 与 4.1.x。[Cloud 兼容表](https://spring.io/projects/spring-cloud/) [Spring AI 2.0 入门说明](https://docs.spring.io/spring-ai/reference/2.0/getting-started.html)
+Spring Cloud 2026.0.0 的配套版本是 Boot 4.2.0。已有 Oakwood 项目也有另一条路：从 Cloud 2025.1.2 起，官方表格增加了对 Boot 4.1.x 的支持。第三方与同源生态组件仍需逐项核对：2026-11-20 官方发布了 **Spring AI 2.1.0 GA**（原生适配 Spring Boot 4.2）与 **2.0.3 GA**（继续对应 Boot 4.0.x / 4.1.x），升级 Boot 4.2 时应切换到 Spring AI 2.1 线，而不是把 2.0.x 直接混装。[Cloud 兼容表](https://spring.io/projects/spring-cloud/) [Spring AI 2.1.0 GA & 2.0.3 GA 发布公告](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-ga-and-2-0-3-ga-available-now)
 
 读这张表时，要取**实际用到的组件兼容范围的交集**。仅使用 Spring AI 的项目，与同时引入 Spring Cloud Alibaba 的项目，最终可选的 Boot 版本可能不同。BOM 负责对齐一组依赖版本，并不让任意两套框架自动兼容。
 
@@ -44,7 +44,7 @@ Spring Cloud 2026.0.0 的配套版本是 Boot 4.2.0。已有 Oakwood 项目也�
 | Servlet | 6.1 | Boot 4.2.0 支持 Tomcat 11.0.x 与 Jetty 12.1.x |
 | Spring Cloud | 2026.0.0 / 2025.1.x | 前者搭配 Boot 4.2.0；后者对应 Boot 4.0.x，从 2025.1.2 起也支持 4.1.x |
 | Spring Cloud Alibaba | 2025.1.x | 分支 README 标注 Cloud 2025.1.x、Boot 4.0.x、JDK 17+。实际选用的发布标签仍需查其 POM |
-| Spring AI | 2.0.x | 该版本入门文档列出的范围是 Boot 4.0.x 与 4.1.x |
+| Spring AI | 2.1.0 / 2.0.3 | 2026-11-20 发布：2.1.0 GA 对应 Boot 4.2；2.0.x（最新 2.0.3 GA）对应 Boot 4.0.x 与 4.1.x |
 
 ## 3. 版本选择流程
 

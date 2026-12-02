@@ -3,22 +3,22 @@
 已有 Spring 项目想接入模型时，可以先完成一次普通请求，再按需要加入结构化结果、工具或检索。Spring AI 提供这些集成入口；Agent 是否循环、如何停止、如何验证，仍然需要应用自己设计。
 
 > **版本与资料依据**
-> - `last_verified`: `2026-08-24`
-> - `version_scope`: `Spring AI 2.0 line; repository fd3fd6ec700340b90c3d516be57c6e6c87dd7df1`
-> - `source_type`: `Spring official reference + official-repository`
+> - `last_verified`: `2026-12-02`
+> - `version_scope`: `Spring AI 2.1.0 GA（对应 Boot 4.2）与 2.0.3 GA（对应 Boot 4.0/4.1）；参考源码提交 fd3fd6ec700340b90c3d516be57c6e6c87dd7df1`
+> - `source_type`: `Spring official reference + official-release-blog + official-repository`
 > - `stability`: `fast-moving`
 
-Spring AI 为 Java/Spring 应用提供 Model API、`ChatClient`、structured output、tool calling、chat memory、RAG、vector store、MCP 与 observability 集成。它是实现层，不替代 Agent 原理。
+Spring AI 为 Java / Spring 应用提供接入大模型所需的常用集成组件，包括统一模型接口、`ChatClient` 链式入口、结构化输出转换、工具回调、会话记忆、检索增强与向量库、MCP 支持以及可观测性埋点。它属于工程实现层，不能替代 Agent 控制循环与业务验收本身。
 
-## 分层
+## 分层与各自负责什么
 
-- Model API/ChatClient：provider-neutral 调用与 fluent orchestration；
-- Structured Output：把模型文本映射到 schema，仍需业务校验；
-- Tool Calling：声明工具并处理 invocation，真实副作用仍由应用 permission/runtime 管理；
-- Memory：会话消息管理，不自动等于长期用户记忆；
-- RAG/Vector Store：检索与 advisor pipeline；需要 citation、ACL、freshness；
-- MCP：按官方当前 spec 与 Spring AI 当前模块版本核对 client/server 能力；
-- Observability：记录 model/tool latency、tokens 与 trace，保护 prompt/secret/PII。
+- **Model API 与 `ChatClient`**：屏蔽不同模型厂商的 HTTP 细节，提供链式调用入口；
+- **结构化输出（Structured Output）**：把模型返回的文本转换成 Java 对象，但字段解析成功不代表内容真实，仍需业务校验；
+- **工具调用（Tool Calling）**：把 Java 方法暴露成工具并处理回调路由，但权限边界、参数范围与写入幂等仍由应用运行时把关；
+- **会话记忆（Chat Memory）**：管理多轮对话消息存取，并不自动等于经过筛选和过期清理的长期用户记忆；
+- **检索与向量库（RAG / Vector Store）**：通过 Advisor 拦截链拼装外部片段，但来源核验、检索前权限过滤（ACL）和文档新鲜度要自己兜底；
+- **MCP 集成**：接入前必须核对所用 Spring AI 版本实际支持的 MCP 规范修订版（例如 `2025-11-25` 还是无状态的 `2026-07-28`）；
+- **可观测性（Observability）**：记录模型与工具的延迟、Token 消耗和调用链 Trace，注意对提示词里的密钥与个人敏感信息（PII）脱敏。
 
 ```java
 record Answer(String summary, java.util.List<String> sources) {}
@@ -39,7 +39,7 @@ Agent 原理请阅读 `Agent开发 / 02-Agent Loop`、`03-Context Engineering`�
 
 ## 先验证结构，再验证答案
 
-Spring AI 2.0.x 的版本文档列出 Boot 4.0.x 与 4.1.x。按 BOM 选择配套版本后，先运行一次没有工具的模型调用，再增加结构化返回，不要同时引入检索、记忆和工具循环，让错误难以定位。
+2026-11-20 发布的 [Spring AI 2.1.0 GA 与 2.0.3 GA 公告](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-ga-and-2-0-3-ga-available-now) 明确了两条主线的配套边界：Spring Boot 4.2 项目对应 Spring AI 2.1.0，仍在 Boot 4.0.x / 4.1.x 的项目对应 Spring AI 2.0.x。按 BOM 选好配套版本后，先跑通一次不带工具的普通调用，再加结构化返回，不要第一天就把检索、记忆和工具循环全部叠上去，否则报错很难定位。
 
 对上面的 Answer 做两道检查：第一道检查字段能否解析；第二道检查 sources 中的标识是否真实存在、当前用户能否读取、是否支持 summary 中的说法。故意给模型一段含虚构来源的输入，确认程序不会因为 Java record 构造成功就把答案标成已核实。
 

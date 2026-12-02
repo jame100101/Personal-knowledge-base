@@ -32,22 +32,15 @@ budget:
 
 覆盖正常任务、边界、工具失败、空检索、权限确认、长上下文、取消和恢复。真实线上失败应脱敏后回灌回归集。
 
-## 2. 指标
+## 2. 指标：不要只看一个总分
 
-- task success / pass@1；
-- deterministic check pass rate；
-- rubric score；
-- tool selection accuracy；
-- invalid tool call rate；
-- retry/loop rate；
-- citation correctness/completeness；
-- side-effect correctness；
-- latency p50/p95；
-- token 与金额；
-- 人工干预率；
-- 恢复成功率。
+- **任务成功率（`pass@1` 与多次运行稳定率）**：既看单次能否做成，也看同一题连跑几次是否稳定；
+- **确定性检查通过率**：测试、Schema、引用 ID 存在性、数据库记录是否真的落盘；
+- **过程质量（工具选错率、非法参数率、无效循环率）**：结果碰巧对了但绕了十步弯路，线上照样会超时烧钱；
+- **引用与副作用准确度**：引用是否真能支撑陈述、写操作有没有重复或越界；
+- **效率与干预成本**：延迟 `p50/p95`、Token 与金额、人工确认触发率、中断后的恢复成功率。
 
-成功率必须配合预算，否则“无限重试”会制造虚假提升。
+成功率必须绑定预算上限一起看，否则允许“无限重试”就会把虚假的高分刷出来。
 
 ## 3. 评审方式
 
@@ -129,6 +122,8 @@ flowchart LR
 
 ## 回答说“已经保存”，评测要看哪里？
 
-为“把书加入收藏”准备两个评分项。一个检查测试库里是否多了正确的收藏记录，另一个检查给用户的回复是否准确。构造一个只发成功文案、没有写库的实现，前一项应当失败。让同一题独立运行多次，分开记录偶尔成功与稳定成功。
+回到「带出处核验的知识库助手」。假设用户让助手整理并保存一条“MCP 核验笔记”，模型回复说“已保存 MCP 核验笔记 [E1]”，但实际上它忘了调写入工具，或者写入报错后被静默吞掉了。如果评测只读回复文本，这条样本会被判成“满分通过”。
 
-[Anthropic · Agent 评测](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+在仓库根目录运行 `npm run test:agent-loop`，看 `examples/agent-loop/cited-qa.test.mjs` 的第 7 条测试（`evaluateAssistantCase`）：评测器把**引用核验**、**真实存储里是否存在该条笔记**和**回复文案是否宣称已保存**拆成三项独立检查。存储为空却宣称已保存时，`falseCompletionClaim` 立刻标为 `true` 并判失败；只有真实落库且引用原文匹配，样本才通过。
+
+> **证据区分**：上述假成功拦截测试已在本仓库本地实测通过；将轨迹、状态变化与最终产物分开评分的评测方法，参考 [Anthropic · Demystifying Evals for AI Agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)（2026-01 发布，2026-12-02 复核）。

@@ -215,6 +215,19 @@ export function parseFrontmatter(
   }
 }
 
+md.renderer.rules.table_open = () => '<div class="table-wrap"><table>\n'
+md.renderer.rules.table_close = () => '</table></div>\n'
+
+export function stripLeadingTitle(source: string, title?: string): string {
+  if (!title) return source
+  const normalizedTitle = title.trim().replace(/\s+/g, ' ')
+  const match = source.match(/^\s*#\s+(.+?)\r?\n+/)
+  if (!match) return source
+  const headingText = match[1]!.replace(/[`*_~]/g, '').trim().replace(/\s+/g, ' ')
+  if (headingText !== normalizedTitle) return source
+  return source.slice(match[0].length)
+}
+
 export function renderMarkdown(source: string): string {
   const raw = md.render(source.replace(/\[\[([^\]]+)\]\]/g, '[$1](#broken-wiki-link)'))
   return sanitizeHtml(raw, {
@@ -308,17 +321,54 @@ export function extractMapSections(source: string): MapSection[] {
   const sections: MapSection[] = []
   const tokens = md.parse(source, {})
   let section: MapSection | undefined
+  let inList = false
+  const listSamples: string[] = []
+  let needsListContext = false
+
+  function finalizePreview() {
+    if (!section || !needsListContext || !listSamples.length) return
+    const merged = `${section.preview} ${listSamples.join('；')}`
+    const chars = Array.from(merged)
+    section.preview = chars.length > 180 ? chars.slice(0, 180).join('') + '…' : merged
+    needsListContext = false
+    listSamples.length = 0
+  }
+
   tokens.forEach((token, index) => {
     if (token.type === 'heading_open') {
+      finalizePreview()
+      inList = false
       const heading = readHeading(token, tokens[index + 1])
       section = heading ? { ...heading, preview: '' } : undefined
       if (section) sections.push(section)
-    } else if (section && !section.preview && token.type === 'paragraph_open') {
-      const text = Array.from(plainInline(tokens[index + 1]))
-      section.preview =
-        text.length > 160 ? text.slice(0, 160).join('') + '…' : text.join('')
+    } else if (
+      token.type === 'bullet_list_open' ||
+      token.type === 'ordered_list_open'
+    ) {
+      inList = true
+    } else if (
+      token.type === 'bullet_list_close' ||
+      token.type === 'ordered_list_close'
+    ) {
+      inList = false
+      finalizePreview()
+    } else if (section && token.type === 'paragraph_open') {
+      const plain = plainInline(tokens[index + 1])
+      if (!plain) return
+      if (!section.preview) {
+        const chars = Array.from(plain)
+        section.preview =
+          chars.length > 160 ? chars.slice(0, 160).join('') + '…' : plain
+        needsListContext = /[:：]$/.test(plain.trim())
+        listSamples.length = 0
+      } else if (needsListContext && inList && listSamples.length < 2) {
+        const cleanItem = plain.replace(/[。；;]+$/, '')
+        if (cleanItem) listSamples.push(cleanItem)
+        if (listSamples.length >= 2) finalizePreview()
+      }
     }
   })
+  finalizePreview()
   return sections
 }
 

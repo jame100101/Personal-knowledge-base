@@ -4,12 +4,30 @@
 
 > **版本与资料依据**
 >
-> - `last_verified`: `2026-08-24`
-> - `version_scope`: `2026 Agent Engineering`
-> - `source_type`: `official-spec + primary-paper + official-repository`
+> - `last_verified`: `2026-12-02`
+> - `version_scope`: `2026 Agent Engineering（含 MCP 2026-07-28、Anthropic 2025–2026 工程指南）`
+> - `source_type`: `official-spec + official-engineering-docs + runnable-repo-tests`
 > - `stability`: `version-sensitive`
 
-这条路线把 **模型能力**、**Agent 控制循环**、**Context Engineering**、**Tool Runtime** 与 **Harness 工程**分层学习。它不把“调用一次大模型”当成 Agent，也不把 RAG、长期记忆、计划器或 Multi-Agent 当作所有系统的默认组件。
+这条路线把 **模型能力**、**控制循环（Agent Loop）**、**上下文工程（Context Engineering）**、**工具运行时（Tool Runtime）** 与 **外围支撑层（Harness）** 拆开来学。调用一次大模型不是 Agent；RAG、长期记忆、计划器或多 Agent 也不是一上来就该全装上的默认配置。
+
+## 用一个贯穿全模块的小项目把机制串起来
+
+零散地背概念，很容易学完还是不知道什么时候该加什么。整个 Agent 栏目会反复回到同一个你可以在本地跑通的小项目：**「带出处核验的知识库问答助手」**（可运行代码与 17 条测试位于仓库 [examples/agent-loop](https://github.com/jame100101/Personal-knowledge-base/tree/main/examples/agent-loop)，根目录执行 `npm run test:agent-loop` 即可验证）。
+
+先从最简单的需求开始：用户问一个技术问题，助手去查本地知识库，给出回答并附上具体出处编号 `[E1]`。真正做下去，你会按顺序撞上七个具体故障，而每一个新机制都是为了解决刚遇到的那一个故障才出场的：
+
+| 依次遇到的真实故障 | 读者先观察到的现象 | 出场的工程机制 | 对应章节 |
+| --- | --- | --- | --- |
+| 初次关键词搜不到 | 固定脚本查一次为空就只能放弃 | 允许模型根据空结果换词重搜，并限制最大步数与超时 | 01 Agent 基础 · 02 Agent Loop |
+| 连续追问几轮后上下文爆了 | 原始检索片段挤占窗口，最早的范围约束被忘掉 | 分配上下文预算，压缩旧回合时保留约束与证据 ID | 03 Context Engineering |
+| 保存笔记超时后被重发两次 | 写入其实已落库，重试导致出现两条重复记录 | 工具输入 Schema、确定性权限门与业务幂等键 | 04 Tools 与 Runtime |
+| 回答带了链接却张冠李戴 | 原文只写“支持 CSV”，回答却写成“支持 CSV 和 Excel” | 检索前权限过滤、证据 ID 绑定与 Claim 级引用核验 | 05 Knowledge 与 Memory |
+| 要同时接本地库、GitHub 与工单 | 每接一个外部数据源都要重写一套胶水协议 | 分清 Skill/Tool/Prompt，按规范版本接入 MCP / A2A / ACP | 07 Skills 与 Protocols |
+| 发布摘要前要人拍板、恢复后重复写库 | 暂停等待审批后再继续，把之前的草稿又保存了一遍 | 绑定目标的人工确认（HITL）、检查点恢复与副作用隔离 | 06 Harness · 08 Safety |
+| 回复说“已保存”但库里没记录 | 只看回答文字全是对的，线上数据却是空的 | 把回复文本、引用真实性与最终存储状态分开评测 | 08 Evaluation · 12 Production |
+
+> **说明**：表中项目演进路径与本地测试脚本为本教程教学设计，已通过本仓库 `npm run test:agent-loop` 亲自运行验证；各章节引用的框架行为以文内注明的官方文档与核验日期为准。
 
 ## 与 AI Agents in Depth 2.0 怎样一起读
 
@@ -51,27 +69,27 @@ flowchart LR
 
 ## 2. 主线顺序
 
-1. **Agent 基础**：Model、Agent、Workflow、Loop、Tool、Skill、Memory、Context、Harness、Runtime、Multi-Agent 的边界。
-2. **Agent Loop**：Minimal → Reliable → Planned → Workflow → Durable；先获得可停止、可验证的单 Agent。
-3. **Context Engineering**：Manifest、Assembly、Token Budget、Compaction、Prompt Cache、JIT Retrieval、Progressive Disclosure 与信任边界。
-4. **Tools 与 Runtime**：Schema、Registry、Invocation、Execution、OS Process、File/Shell/Browser、权限、幂等与证据。
-5. **Knowledge 与 Memory**：RAG/Knowledge 与 Memory 是两个子系统；均可向 context 提供材料，但不等同于 context。
-6. **Agent Harness**：执行控制、session、trace、恢复、验证与扩展点。
-7. **Skills 与 Protocols**：Skill/Tool/Prompt 及 MCP、A2A、ACP 的层级与版本边界。
-8. **Evaluation / Observability / Safety**：先建立任务、环境、validator、trace 与回归门，再讨论扩展能力。
-9. **Production Agent**：可靠性、成本、SLO、发布、运维、审计。
-10. **Project Ladder**：P0–P7 的逐级可验收工程项目。
-11. **完整链路与架构对照**：把局部机制放回端到端系统。
-12. **Multi-Agent**：只有角色隔离、并行吞吐或权限隔离收益高于协调成本时才使用。
-13. **Agent Evolution**：以评测、版本、sandbox 和 rollback 约束候选更新。
-14. **Model Post-training**：可选高级轨道；区分 Harness Improvement 与 Model Improvement。
-15. **源码研究**：固定 commit、证据等级和未知项，不把静态推断写成产品承诺。
+1. **Agent 基础**：先把模型、固定工作流（Workflow）、控制循环（Loop）、工具（Tool）、技能（Skill）与外围运行时（Harness）各自管什么分清楚。
+2. **Agent Loop**：先写出能启动、能调用工具、也能按步数和超时停下来的最小单 Agent 循环，再按任务复杂度决定要不要加任务拆分或固定流程编排。
+3. **Context Engineering**：解决“这一轮到底把什么塞给模型”的问题——包括输入预算分配、超长历史压缩、提示缓存前缀稳定性、按需加载，以及把外部数据与系统指令隔离开。
+4. **Tools 与 Runtime**：解决“模型提出调用以后，程序怎么安全执行”的问题——包括参数 Schema、确定性权限检查、超时与幂等键、进程与浏览器执行，以及把结果整理成可核查的证据。
+5. **Knowledge 与 Memory**：知识库检索（RAG）负责找可引用的外部事实，记忆系统（Memory）负责存跨轮次的用户偏好或任务状态；两者都往上下文送材料，但不是同一套子系统。
+6. **Agent Harness**：把会话持久化、执行追踪（Trace）、中断恢复与扩展钩子放进外围运行框架，让 Agent 出错后能查、能停、能接着跑。
+7. **Skills 与 Protocols**：先分清能力建模（Skill / Tool / Prompt）和互操作协议，再按修订版核对 MCP、A2A 与 ACP 各自连接的边界。
+8. **Evaluation / Observability / Safety**：先准备固定任务集、终态检查器、追踪日志与人工确认审批，再讨论把能力放大。
+9. **Production Agent**：把单次任务的成本上限、超时退避、服务降级、上线检查和排错手册落到生产运维里。
+10. **Project Ladder**：按 P0–P7 从最小问答助手一步步升级到可验收的生产项目。
+11. **完整链路与架构对照**：把前面拆开学的每个零件拼回一条端到端请求链路，对照主流开源框架的取舍。
+12. **Multi-Agent**：只有当角色隔离、并行提速或权限隔离带来的实测收益超过通信和协调成本时，才拆成多个 Agent。
+13. **Agent Evolution**：用离线评测、版本隔离、沙箱和回滚约束提示词、技能或工作流的持续改动。
+14. **Model Post-training**：可选高阶专题；先分清一个问题该靠改外围 Harness 解决，还是靠微调/强化学习改模型参数。
+15. **源码研究**：基于固定提交号和明确证据等级精读代表性开源项目，不把静态代码猜测当成产品承诺。
 
 先把单 Agent 做到能验证、能交付，再按需学习多 Agent、进化与模型后训练。历史目录编号保留，网页按上述学习顺序展示。
 
 ## 3. 最小学习闭环
 
-每阶段都执行：`Read → Implement → Trace → Evaluate → Explain failure → Fix → Regression`。只展示成功 Demo 不构成完成；至少保存输入、模型事件、工具调用、stdout/stderr 或 API 结果、停止原因和验收证据。
+每学完一个阶段，按这条顺序动手验证一遍：先读清边界，再改一小段代码，看执行日志（Trace），跑验收测试，解释一次故意制造的失败，修完再跑回归。只展示一次跑成功的 Demo 不算完成；至少保留输入、模型决定、工具调用参数与返回值、停止原因和最终状态检查结果。
 
 ## 4. 哪些能力不是默认项
 
@@ -86,15 +104,19 @@ flowchart LR
 
 ## 5. 毕业判据
 
-- 能画出模型、context、tool/runtime、harness 与环境的责任边界；
-- 能解释一次失败发生在 selection、schema、permission、execution、observation、validation 还是 termination；
-- 能用 deterministic validator 优先验证可确定的结果；
-- 能在预算耗尽、取消、重启和部分失败后给出一致状态；
-- 能用固定数据集比较变更前后成功率、成本、延迟和安全指标；
-- 能将版本敏感结论追溯到官方规范、原始论文或固定源码 commit。
+- 能画出模型、上下文拼装、工具运行时、外围 Harness 与外部环境各自负责什么；
+- 一次任务失败时，能通过日志定位它卡在选错工具、参数非法、权限拒绝、工具执行超时、空结果处理、终态验证还是超时终止；
+- 凡是能用代码直接验证的状态（文件、数据库记录、引用编号存在性），优先用确定性检查器验收；
+- 在预算耗尽、用户取消、进程重启和部分失败后，仍能保证外部状态一致且给出清晰原因；
+- 能用固定评测集对比改动前后的成功率、耗时、Token 成本和安全拦截率；
+- 遇到版本敏感结论时，能追溯到带核验日期的官方文档、规范或固定提交源码。
 
 ## 第一次做 Agent，先看清哪一步需要模型决定
 
-拿知识库搜索做起点。先手写“搜标题、取第一篇、显示链接”的固定流程，再允许模型根据第一次结果决定是否换词重搜。只加这一个选择，记录两次搜索词和最终引用。可以对照 Datawhale 的 Hello-Agents 入门章节和 Anthropic 的工作流示例，看看把决定权交给模型后，哪些错误需要额外观察。
+从「查知识库并附上出处」开始。先写死一个三步脚本：按原词查标题 → 取第一篇 → 输出链接。接着给它一个找不到词的问题，比如用户问“重试两次会不会多写一条”，而文章标题叫“幂等键”。固定脚本在这里就卡死了；这时只把“搜不到时换一个关键词再查一次”交给模型决定，记录两次检索词、返回的 `[E2]` 证据和最终回答。你可以直接运行本仓库的 `npm run test:agent-loop` 观察这一步（见 `examples/agent-loop/cited-qa.test.mjs` 第 2 条测试），再对照以下公开教材理解工作流与 Agent 的分界：
 
-[Datawhale · Hello-Agents](https://github.com/datawhalechina/hello-agents) [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Datawhale · Hello-Agents 开源课程](https://github.com/datawhalechina/hello-agents)（从零手写经典范式与多场景实战的教学编排）
+- [Anthropic · Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)（官方文档，2024-12 发布，区分预定义 Workflow 与动态 Agent）
+- [Anthropic · Effective Context Engineering for AI Agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（官方文档，2025-09 发布）
+- [Anthropic · Demystifying Evals for AI Agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)（官方文档，2026-01 发布）
+- [MIT Missing Semester](https://missing.csail.mit.edu/)（先用具体工具排错再总结概念的教学方法参考）

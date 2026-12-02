@@ -24,8 +24,14 @@ const entries = computed(() =>
   orderedFolderEntries(props.node.children, props.node.documents),
 )
 const expansion = useState<Record<string, boolean>>('kb-folder-expansion', () => ({}))
+const isInCurrentPath = computed(
+  () =>
+    findFolderPath(props.currentFolderId || null, props.allFolders).some(
+      (folder) => folder.id === props.node.id,
+    ) || props.node.documents.some((doc) => doc.id === props.currentDocumentId),
+)
 const expanded = computed({
-  get: () => expansion.value[props.node.id] ?? (props.level || 0) < 1,
+  get: () => expansion.value[props.node.id] ?? isInCurrentPath.value,
   set: (value) => {
     expansion.value[props.node.id] = value
   },

@@ -8,6 +8,7 @@ import {
   parseFrontmatter,
   readingTime,
   renderMarkdown,
+  stripLeadingTitle,
 } from '~/utils/markdown'
 
 describe('Markdown pipeline', () => {
@@ -129,6 +130,21 @@ println!("observe");
       'Read this and that.',
       '',
     ])
+  })
+
+  it('strips duplicate leading H1, wraps tables, and enriches colon-ended previews', () => {
+    expect(stripLeadingTitle('# 示例标题\n\n第一段正文', '示例标题')).toBe('第一段正文')
+    expect(stripLeadingTitle('# 不同标题\n\n第一段正文', '示例标题')).toBe(
+      '# 不同标题\n\n第一段正文',
+    )
+    expect(renderMarkdown('| col |\n| --- |\n| val |')).toContain(
+      '<div class="table-wrap"><table>',
+    )
+    const sections = extractMapSections(
+      '## 三个工具\n\n这里会用到三个工具：\n\n- 检索工具查片段\n- 校验工具核对引用\n- 写入工具带幂等键\n',
+    )
+    expect(sections[0]?.preview).toContain('检索工具查片段')
+    expect(sections[0]?.preview).toContain('校验工具核对引用')
   })
 
   it('keeps the TOC complete for every Markdown article in the knowledge base', () => {

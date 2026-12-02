@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { CornerDownLeft, FileText, Folder, Search, X } from 'lucide-vue-next'
-import { documentPublicPath, folderPublicPath, findFolderPath } from '~/utils/folders'
+import {
+  buildFolderTree,
+  documentPublicPath,
+  findFolderPath,
+  folderPublicPath,
+} from '~/utils/folders'
+import { extractHeadings } from '~/utils/markdown'
+
 const { folders, documents, loading, error, load } = useKnowledge()
 const { open, query, tag, close } = useSearch()
 const { t } = useLocale()
@@ -8,53 +15,171 @@ const input = ref<HTMLInputElement>()
 const resultsRoot = ref<HTMLElement>()
 const active = ref(0)
 const composing = ref(false)
+const selectedArea = ref<string>('')
+
+const rootAreas = computed(() => buildFolderTree(folders.value, documents.value))
 const normalized = computed(() => query.value.trim().toLocaleLowerCase())
+
+function cleanText(source: string): string {
+  return source
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/[>*_~|]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function buildSnippet(source: string, needle: string): string {
+  const plain = cleanText(source)
+  if (!needle) return plain.slice(0, 120)
+  const index = plain.toLocaleLowerCase().indexOf(needle)
+  if (index < 0) return ''
+  const start = Math.max(0, index - 28)
+  const end = Math.min(plain.length, index + needle.length + 72)
+  return `${start > 0 ? '…' : ''}${plain.slice(start, end)}${end < plain.length ? '…' : ''}`
+}
+
 const results = computed(() => {
   const q = normalized.value
+  const areaId = selectedArea.value
+
+  const matchesArea = (folderId: string | null) => {
+    if (!areaId) return true
+    const chain = findFolderPath(folderId, folders.value)
+    return chain[0]?.id === areaId
+  }
+
   const folderMatches =
     !tag.value && q
       ? folders.value
-          .filter((item) =>
-            `${item.name} ${item.description || ''}`.toLocaleLowerCase().includes(q),
-          )
+          .filter((item) => {
+            if (!matchesArea(item.id)) return false
+            return `${item.name} ${item.description || ''}`
+              .toLocaleLowerCase()
+              .includes(q)
+          })
+          .map((item) => {
+            const nameLower = item.name.toLocaleLowerCase()
+            const score =
+              nameLower === q
+                ? 120
+                : nameLower.startsWith(q)
+                  ? 90
+                  : nameLower.includes(q)
+                    ? 70
+                    : 35
+            return {
+              id: item.id,
+              kind: 'folder' as const,
+              score,
+              title: item.name,
+              snippet: item.description || '',
+              matchedSection: '',
+              path: folderPublicPath(item.id, folders.value),
+              trail:
+                findFolderPath(item.parent_id, folders.value)
+                  .map((f) => f.name)
+                  .join(' / ') || t('library'),
+            }
+          })
+          .sort((a, b) => b.score - a.score)
           .slice(0, 5)
-          .map((item) => ({
-            id: item.id,
-            kind: 'folder',
-            title: item.name,
-            description: item.description || '',
-            path: folderPublicPath(item.id, folders.value),
-            trail:
-              findFolderPath(item.parent_id, folders.value)
-                .map((f) => f.name)
-                .join(' / ') || t('library'),
-          }))
       : []
-  const docs = documents.value.filter(
+
+  const publishedDocs = documents.value.filter(
     (item) =>
       item.status === 'published' &&
-      (!tag.value || item.tags.includes(tag.value)) &&
-      (!q ||
-        `${item.title} ${item.description || ''} ${item.tags.join(' ')} ${item.content}`
-          .toLocaleLowerCase()
-          .includes(q)),
+      matchesArea(item.folder_id) &&
+      (!tag.value || item.tags.includes(tag.value)),
   )
-  if (!q) docs.sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at))
-  return [
-    ...folderMatches,
-    ...docs.slice(0, q || tag.value ? 20 : 5).map((item) => ({
-      id: item.id,
-      kind: 'document',
-      title: item.title,
-      description: item.description || item.excerpt || '',
-      path: documentPublicPath(item, folders.value),
-      trail:
-        findFolderPath(item.folder_id, folders.value)
-          .map((f) => f.name)
-          .join(' / ') || t('uncategorized'),
-    })),
-  ]
+
+  if (!q) {
+    const recentDocs = [...publishedDocs]
+      .sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at))
+      .slice(0, tag.value ? 20 : 5)
+      .map((item) => ({
+        id: item.id,
+        kind: 'document' as const,
+        score: 0,
+        title: item.title,
+        snippet: item.description || item.excerpt || '',
+        matchedSection: '',
+        path: documentPublicPath(item, folders.value),
+        trail:
+          findFolderPath(item.folder_id, folders.value)
+            .map((f) => f.name)
+            .join(' / ') || t('uncategorized'),
+      }))
+    return [...folderMatches, ...recentDocs]
+  }
+
+  const scoredDocs = publishedDocs
+    .map((item) => {
+      const titleLower = item.title.toLocaleLowerCase()
+      const descLower = (item.description || '').toLocaleLowerCase()
+      const tagsLower = item.tags.map((entry) => entry.toLocaleLowerCase())
+      const contentLower = item.content.toLocaleLowerCase()
+
+      let score = 0
+      if (titleLower === q) score += 140
+      else if (titleLower.startsWith(q)) score += 105
+      else if (titleLower.includes(q)) score += 85
+
+      if (tagsLower.some((entry) => entry === q)) score += 65
+      else if (tagsLower.some((entry) => entry.includes(q))) score += 45
+
+      const headings =
+        titleLower.includes(q) || contentLower.includes(q)
+          ? extractHeadings(item.content)
+          : []
+      const matchedHeading = headings.find((h) =>
+        h.title.toLocaleLowerCase().includes(q),
+      )
+      if (matchedHeading) score += 50
+
+      if (descLower.includes(q)) score += 28
+
+      const bodyIndex = contentLower.indexOf(q)
+      if (bodyIndex >= 0) {
+        score += 16
+        const secondHit = contentLower.indexOf(q, bodyIndex + q.length)
+        if (secondHit >= 0) score += 4
+      }
+
+      if (score === 0) return null
+
+      const basePath = documentPublicPath(item, folders.value)
+      const bodySnippet = buildSnippet(item.content, q)
+      const snippet =
+        bodySnippet || item.description || item.excerpt || ''
+
+      return {
+        id: item.id,
+        kind: 'document' as const,
+        score,
+        title: item.title,
+        snippet,
+        matchedSection: matchedHeading?.title || '',
+        path:
+          matchedHeading && !titleLower.includes(q)
+            ? `${basePath}#${matchedHeading.id}`
+            : basePath,
+        trail:
+          findFolderPath(item.folder_id, folders.value)
+            .map((f) => f.name)
+            .join(' / ') || t('uncategorized'),
+      }
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== null)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 20)
+
+  return [...folderMatches, ...scoredDocs]
 })
+
 function parts(value: string) {
   const q = normalized.value
   const at = q ? value.toLocaleLowerCase().indexOf(q) : -1
@@ -62,7 +187,8 @@ function parts(value: string) {
     ? [value, '', '']
     : [value.slice(0, at), value.slice(at, at + q.length), value.slice(at + q.length)]
 }
-watch([query, tag], () => {
+
+watch([query, tag, selectedArea], () => {
   active.value = 0
 })
 watch(results, () => {
@@ -75,6 +201,7 @@ watch(open, async (value) => {
     input.value?.focus()
   }
 })
+
 async function onKey(event: KeyboardEvent) {
   if (event.isComposing || composing.value || event.keyCode === 229) return
   if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -96,9 +223,11 @@ async function onKey(event: KeyboardEvent) {
     }
   }
 }
+
 function clear() {
   query.value = ''
   tag.value = null
+  selectedArea.value = ''
   input.value?.focus()
 }
 </script>
@@ -118,7 +247,7 @@ function clear() {
           autocomplete="off"
           @compositionstart="composing = true"
           @compositionend="composing = false"
-        />
+        >
         <button
           class="icon-control"
           type="button"
@@ -128,7 +257,29 @@ function clear() {
           <X :size="18" />
         </button>
       </header>
-      <div v-if="tag || query" class="search-filters">
+      <div v-if="rootAreas.length > 1" class="search-areas" role="group" :aria-label="t('knowledgeAreas')">
+        <button
+          type="button"
+          class="area-chip"
+          :class="{ active: !selectedArea }"
+          :aria-pressed="!selectedArea"
+          @click="selectedArea = ''"
+        >
+          {{ t('searchAllAreas') }}
+        </button>
+        <button
+          v-for="area in rootAreas"
+          :key="area.id"
+          type="button"
+          class="area-chip"
+          :class="{ active: selectedArea === area.id }"
+          :aria-pressed="selectedArea === area.id"
+          @click="selectedArea = selectedArea === area.id ? '' : area.id"
+        >
+          {{ area.name }}
+        </button>
+      </div>
+      <div v-if="tag || query || selectedArea" class="search-filters">
         <span v-if="tag" class="tag">{{ t('filterTag') }} · #{{ tag }}</span>
         <button type="button" @click="clear">{{ t('clearFilters') }}</button>
       </div>
@@ -152,7 +303,7 @@ function clear() {
               {{
                 result.kind === 'folder'
                   ? t('folders')
-                  : normalized || tag
+                  : normalized || tag || selectedArea
                     ? t('documents')
                     : t('recentDocuments')
               }}
@@ -170,23 +321,36 @@ function clear() {
                 :size="17"
                 aria-hidden="true"
               />
-              <span
-                ><small class="result-path">{{ result.trail }}</small
-                ><strong
-                  >{{ parts(result.title)[0]
-                  }}<mark v-if="parts(result.title)[1]">{{
-                    parts(result.title)[1]
-                  }}</mark
-                  >{{ parts(result.title)[2] }}</strong
-                ><small>{{ result.description }}</small></span
-              >
+              <span>
+                <small class="result-path">
+                  {{ result.trail
+                  }}<template v-if="result.matchedSection">
+                    · § {{ result.matchedSection }}</template
+                  >
+                </small>
+                <strong>
+                  {{ parts(result.title)[0]
+                  }}<mark v-if="parts(result.title)[1]">{{ parts(result.title)[1] }}</mark
+                  >{{ parts(result.title)[2] }}
+                </strong>
+                <small class="result-snippet">
+                  {{ parts(result.snippet)[0]
+                  }}<mark v-if="parts(result.snippet)[1]">{{ parts(result.snippet)[1] }}</mark
+                  >{{ parts(result.snippet)[2] }}
+                </small>
+              </span>
               <CornerDownLeft :size="14" aria-hidden="true" />
             </NuxtLink>
           </template>
           <div v-if="!results.length" class="no-results">
             <Search :size="25" />
             <p>{{ t('noResults') }}</p>
-            <button v-if="query || tag" class="button" type="button" @click="clear">
+            <button
+              v-if="query || tag || selectedArea"
+              class="button"
+              type="button"
+              @click="clear"
+            >
               {{ t('clearFilters') }}
             </button>
           </div>
@@ -212,11 +376,11 @@ function clear() {
   flex-direction: column;
 }
 header {
-  min-height: 72px;
+  min-height: 68px;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 18px;
+  padding: 10px 18px;
   border-bottom: 1px solid var(--kb-border);
   color: var(--kb-accent);
 }
@@ -229,12 +393,43 @@ header input {
   font-size: 17px;
   padding: 8px 0;
 }
+.search-areas {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 18px 2px;
+  scrollbar-width: none;
+}
+.search-areas::-webkit-scrollbar {
+  display: none;
+}
+.area-chip {
+  flex: none;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--kb-border);
+  border-radius: 99px;
+  background: var(--kb-surface-secondary);
+  color: var(--kb-text-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.area-chip:hover {
+  border-color: var(--kb-border-strong);
+  color: var(--kb-text);
+}
+.area-chip.active {
+  background: var(--kb-selected-bg);
+  border-color: var(--kb-selected-border);
+  color: var(--kb-accent);
+  font-weight: 600;
+}
 .search-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
-  padding: 12px 18px 0;
+  padding: 8px 18px 0;
 }
 .search-filters button {
   margin-left: auto;
@@ -246,7 +441,7 @@ header input {
   min-height: 36px;
 }
 .search-help {
-  margin: 12px 18px 4px;
+  margin: 8px 18px 4px;
   font-size: 12px;
   color: var(--kb-text-subtle);
 }
@@ -258,18 +453,18 @@ header input {
 }
 .result-label {
   margin: 0;
-  padding: 12px 10px 8px;
+  padding: 10px 10px 6px;
   color: var(--kb-text-subtle);
   font-size: 12px;
   font-weight: 500;
 }
 .search-results a {
-  min-height: 76px;
+  min-height: 74px;
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr) 16px;
   gap: 12px;
   align-items: center;
-  padding: 12px;
+  padding: 11px 12px;
   border: 1px solid transparent;
   border-radius: var(--kb-radius-md);
   color: var(--kb-text-muted);
@@ -293,23 +488,31 @@ header input {
 .search-results strong {
   font-size: 15px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
 .search-results small {
   color: var(--kb-text-subtle);
   font-size: 12px;
+}
+.search-results .result-path {
+  font-size: 11px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.search-results .result-path {
-  font-size: 11px;
+.search-results .result-snippet {
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 mark {
   color: var(--kb-accent);
   background: var(--kb-selection);
   border-radius: 2px;
+  padding: 0 2px;
 }
 .no-results {
   padding: 40px 16px;
@@ -320,7 +523,7 @@ footer {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 18px;
+  padding: 12px 18px;
   border-top: 1px solid var(--kb-border);
   font-size: 12px;
   color: var(--kb-text-subtle);
@@ -343,6 +546,12 @@ kbd {
   }
   header {
     padding: 10px 12px;
+  }
+  .search-areas {
+    padding: 8px 12px 2px;
+  }
+  .area-chip {
+    min-height: 38px;
   }
   footer {
     font-size: 11px;

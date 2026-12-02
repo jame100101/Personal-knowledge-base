@@ -1,0 +1,85 @@
+{
+  "base": "596a38b13e9dca1b22e8ca9d83208667e9164627",
+  "articles": [
+    {
+      "path": "content/Agent开发/00-Agent开发学习路线.md",
+      "contentSha256": "460025faab9e83448b398c6e66be8fd2cb670997e46534229838bd7c89228734"
+    },
+    {
+      "path": "content/Agent开发/02-Agent Loop/01-最小Agent Loop实现.md",
+      "contentSha256": "f919f3ae944c9a7e10ce73955d9582aa49e050039c97b6771947d4b5f6b67a96"
+    },
+    {
+      "path": "content/Agent开发/03-Context Engineering/05-Token Budget Compaction Prompt Cache与History.md",
+      "contentSha256": "378ea702927cea16636258b57fae13d76dca8cd3e4d1dbc137691ceab0cdb571"
+    },
+    {
+      "path": "content/Agent开发/04-Tools与Runtime/02-工具Schema权限与幂等.md",
+      "contentSha256": "3a8a945f30751e8fbb19a41a70eb60081006116997dbb506f492b4dbbb9f61d5"
+    },
+    {
+      "path": "content/Agent开发/04-Tools与Runtime/03-工具失败空结果与证据.md",
+      "contentSha256": "e8d94f596243112ff6b013b3cddb6dcf99a9f91166792835cb7f26c3c2262fc4"
+    },
+    {
+      "path": "content/Agent开发/05-Knowledge与Memory/01-Knowledge/03-引用Grounded Answer与失败处理.md",
+      "contentSha256": "8bca86b9697f57268f2a8006ab91ad14e659d042b598b1ec7b2fe21ee4d6bfd0"
+    },
+    {
+      "path": "content/Agent开发/05-Knowledge与Memory/02-Memory/04-记忆写入检索更新与遗忘.md",
+      "contentSha256": "b0de2dd4c17b3ed650ca635981926015e751e7a8af84fc0231d3c40b4b825044"
+    },
+    {
+      "path": "content/Agent开发/06-Agent Harness/03-Trace调试恢复与验证.md",
+      "contentSha256": "75753366ddd8cb752340b9bedeb4fdc4c714f46aa381bce6769a8361e4477b93"
+    },
+    {
+      "path": "content/Agent开发/07-Skills与Protocols/03-MCP A2A与ACP.md",
+      "contentSha256": "a05b5b7bf91301d38f9317b5df25680839d528d6c823b4655a2a3761cf5c0a5e"
+    },
+    {
+      "path": "content/Agent开发/08-Evaluation Observability Safety/01-Eval数据集指标与回归测试.md",
+      "contentSha256": "ced6d5ccd414e8d092433e1b93ebb31f77c8ab5b075796681aacaf0692c34453"
+    },
+    {
+      "path": "content/Agent开发/08-Evaluation Observability Safety/03-Prompt Injection权限与Human in the loop.md",
+      "contentSha256": "7a36c689486f9b0f7967d014a472c83918eb0a58dad8bfea507595940e03f2ad"
+    },
+    {
+      "path": "content/Agent开发/10-Multi-Agent/03-故障模式与单Agent判断.md",
+      "contentSha256": "19522bbfe393d866874d2e650d3805aada4f291a5e9b211b688ba473560e5ca0"
+    },
+    {
+      "path": "content/Agent开发/12-Production Agent/02-重试超时预算部署与运维.md",
+      "contentSha256": "23954398d4311a40e2ce7caf55a0eaec6fa57b540481bb68d9c6f335509bba85"
+    },
+    {
+      "path": "content/Java开发/01-Version Baseline与Compatibility Matrix.md",
+      "contentSha256": "f3cac058ea6327124fe450b510c918942d737636959bb8fe7bb5bb56c7f4c664"
+    },
+    {
+      "path": "content/Java开发/16-可选专项/04-Spring AI/01-Spring AI工程实现总览.md",
+      "contentSha256": "f9079ee162b03b0aa789c916e333589ff65471cd33877e39f69a10d3bb1f0ec6"
+    },
+    {
+      "path": "content/Java开发/99-开源项目架构研究/07-Spring AI.md",
+      "contentSha256": "dfd01fba0e9c5620ea518d1b9414b27a0d97e9b6289ec40fb6d6e8c6189ba645"
+    },
+    {
+      "path": "content/前端架构/00-从网页基础开始/06-React从安装到第一个完整页面.md",
+      "contentSha256": "f707899926fc9d3e8922b4669813c99179656b6b4ced056997d8bdb52aaa7317"
+    },
+    {
+      "path": "content/后端知识/04-分布式与可靠性/01-消息队列Outbox与幂等消费.md",
+      "contentSha256": "a03b85d3bbb253d483a42d1a06047c9fac415feb4bafe4ce88840836fdf9352c"
+    },
+    {
+      "path": "content/语言基础/01-TypeScript语言基础/000-TypeScript官方资料与版本边界.md",
+      "contentSha256": "a94d0566dd646395898882fa5cf7fd295722351b2a00349fdd6d158724c654d7"
+    },
+    {
+      "path": "content/软件工程/00-软件工程学习路线.md",
+      "contentSha256": "5eca8a195627b54ac4c482521d60e3156b5badc809749b25a9a2bfe13c239142"
+    }
+  ]
+}
