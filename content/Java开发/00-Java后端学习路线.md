@@ -60,7 +60,7 @@ Operate It in Production
 
 先做一个“保存并查询读书笔记”的小程序。第一天让它接受标题并打印结果；第二天保存到文件，故意给它一个不存在的路径，观察错误；学到 SQL 后，把保存动作换成数据库事务；最后才通过 HTTP 接收请求。这是同一个需求逐步增加边界，不是每学一章就重写一个陌生项目。
 
-每次只回答一个新问题：输入不合法怎么办？保存一半失败怎么办？两个人同时改怎么办？做到这一步，再引入测试、安全和模块划分就有了理由。版本选择请回到同级兼容表；例如 Boot 4.1.2 的 Java 支持范围已到 27，并不意味着 Cloud 的任意发行列车也支持这个组合。
+每次只回答一个新问题：输入不合法怎么办？保存一半失败怎么办？两个人同时改怎么办？做到这一步，再引入测试、安全和模块划分就有了理由。版本选择请回到同级兼容表；Boot 的 Java 支持范围和 Cloud 的配套版本要分开查。
 
 ### 本节的核验依据
 
@@ -68,3 +68,9 @@ Operate It in Production
 
 - [Spring Boot：系统要求](https://docs.spring.io/spring-boot/system-requirements.html)
 - [Spring Cloud：项目与版本配套](https://spring.io/projects/spring-cloud/)
+
+## 给项目选一组能一起运行的版本
+
+先把项目实际要用的组件写下来。以只用 Boot 和 Spring Cloud 的课堂项目为例，Cloud 2026.0.0 的发行说明列出了 Boot 4.2.0，后者要求至少 Java 17，教程用的 JDK 25 在范围内。若还要接 Spring AI 2.0.x，再查它自己列出的 Boot 4.0.x、4.1.x。多加一个组件，候选版本就得重新取交集。
+
+[Spring Cloud · 发行列车兼容说明](https://docs.spring.io/spring-cloud-release/reference/index.html) [Spring Boot · 系统要求](https://docs.spring.io/spring-boot/system-requirements.html) [Spring AI · Getting Started](https://docs.spring.io/spring-ai/reference/2.0/getting-started.html)

@@ -160,3 +160,9 @@ LangGraph 的 interrupt 在恢复时会从所在节点开头重跑，因此暂�
 
 - [LangGraph：interrupt 恢复时会重新执行节点](https://docs.langchain.com/oss/python/langgraph/interrupts)
 - [Pydantic AI：持久执行与存储的区别（固定提交）](https://github.com/pydantic/pydantic-ai/blob/4ee11516b5be6b767654304ec8fe346b81369597/docs/durable_execution/overview.md)
+
+## 批准之前，哪些代码会在恢复时再跑一遍？
+
+在 LangGraph 的练习节点里先写一条普通日志，再调用 interrupt 等待人工决定。用同一 thread_id 恢复，看看日志是否出现两次。恢复会从该节点开头重新执行，因而中断前若有扣款、发信一类外部动作，需要幂等处理或重新安排位置。把批准值与业务执行结果分别记录。
+
+[LangGraph · 中断与恢复](https://docs.langchain.com/oss/python/langgraph/interrupts)

@@ -1,5 +1,7 @@
 # 工程工具与网络基础
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/basics-internet-linux-1cqwnyd)
+
 ![工程工具与网络基础概览：JDK 与开发环境、依赖与构建、Git 协作、Linux 与容器、网络请求、Java 网络编程](../../app/public/images/chapter-overviews/java-tools.png)
 
 先建立可复现的开发与构建环境，再学习协作和服务运行；用一次网络请求把 Linux、网络和 Java 程序连起来。

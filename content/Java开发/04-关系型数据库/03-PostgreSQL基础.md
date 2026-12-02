@@ -42,3 +42,9 @@ CREATE INDEX idx_orders_customer_created ON orders(customer_id, created_at DESC)
 ## MySQL 与 PostgreSQL 的学习方式
 
 掌握共同关系模型与事务后，再比较 SQL dialect、索引、隔离默认值、JSON、复制、运维和生态。不要用单一 benchmark 评选“更快”，也不要在 ORM 层假定两者完全可互换。
+
+## 查询计划里的 rows 是哪种行数？
+
+挑一条只读查询，先看 EXPLAIN 的 rows，再用 EXPLAIN ANALYZE 观察实际行数和 loops。一个节点跑多轮时，实际行数显示的是每轮平均值；判断总工作量需要结合 loops。ANALYZE 会真的执行语句，练习先选 SELECT，再比较估算偏差大的那个节点用了哪些过滤条件。
+
+[PostgreSQL · 使用 EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)

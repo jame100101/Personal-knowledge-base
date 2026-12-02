@@ -1,5 +1,7 @@
 # 算法与工程设计
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/item-1jyk9pt/item-1slxdrb)
+
 ![算法与工程设计概览：问题与规模、数据结构、复杂度分析、设计原则、图示与模式、工程验证](../../app/public/images/chapter-overviews/java-cs.png)
 
 先根据问题选择数据结构并分析成本，再用设计原则、图示和模式表达可维护的解决办法。

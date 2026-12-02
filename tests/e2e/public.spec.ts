@@ -107,23 +107,21 @@ test('TypeScript language foundations are published with detailed comparisons', 
   ).toBeVisible()
 
   const basics = page
-    .locator('.learning-order a')
+    .locator('.map-tree > ul > li > .map-node > a')
     .filter({ hasText: 'TypeScript语言基础' })
   const comparison = page
-    .locator('.learning-order a')
+    .locator('.map-tree > ul > li > .map-node > a')
     .filter({ hasText: 'TypeScript跨语言对照' })
   await expect(basics).toBeVisible()
   await expect(comparison).toBeVisible()
 
   await basics.click()
   await expect(
-    page
-      .locator('.document-list a')
-      .filter({ hasText: '环境配置与第一个 TypeScript 项目' }),
+    page.locator('.map-node a').filter({ hasText: '环境配置与第一个 TypeScript 项目' }),
   ).toBeVisible()
   await expect(
     page
-      .locator('.document-list a')
+      .locator('.map-node a')
       .filter({ hasText: '映射类型、条件类型、模板字面量类型与 infer' }),
   ).toBeVisible()
 
@@ -133,10 +131,10 @@ test('TypeScript language foundations are published with detailed comparisons', 
     .click()
   await comparison.click()
   await expect(
-    page.locator('.document-list a').filter({ hasText: 'TypeScript 与 JavaScript' }),
+    page.locator('.map-node a').filter({ hasText: 'TypeScript 与 JavaScript' }),
   ).toBeVisible()
   await expect(
-    page.locator('.document-list a').filter({ hasText: 'TypeScript 与 C++' }),
+    page.locator('.map-node a').filter({ hasText: 'TypeScript 与 C++' }),
   ).toBeVisible()
 })
 
@@ -264,8 +262,8 @@ test('branding and light theme controls keep their intended visual tokens', asyn
     probe.remove()
     return tokens
   })
-  const miniFolderStyle = await page
-    .locator('.mini-folder')
+  const folderIconStyle = await page
+    .locator('.map-folder a svg')
     .first()
     .evaluate((element) => {
       const style = getComputedStyle(element)
@@ -274,9 +272,9 @@ test('branding and light theme controls keep their intended visual tokens', asyn
         border: style.borderColor,
       }
     })
-  expect(miniFolderStyle.background).toBe(lightTokens.iconBackground)
-  expect(miniFolderStyle.background).not.toBe(lightTokens.codeBackground)
-  expect(miniFolderStyle.border).toBe(lightTokens.iconBorder)
+  expect(folderIconStyle.background).toBe(lightTokens.iconBackground)
+  expect(folderIconStyle.background).not.toBe(lightTokens.codeBackground)
+  expect(folderIconStyle.border).toBe(lightTokens.iconBorder)
 
   await page.locator('.search-trigger').click()
   const searchDialog = page.getByRole('dialog', { name: '搜索知识库' })

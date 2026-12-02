@@ -4,6 +4,12 @@
 
 <!-- evidence-update:2026-10-25 -->
 
+## Web 和无界面运行器怎么共用基础能力？
+
+顺着官方架构说明先找 profile，再找它加载的 bundle。web 和 headless 共用基础层，各自增加浏览器界面或一次性运行入口；sdk-minimal 则有自己显式的插件树。阅读一个配置例子时先记下 profile 名，才知道哪些能力由基础层提供、哪些要从这个入口另外加载。
+
+[2026-12-02 核对的 deepseek-ai/deepseek-harness 文件](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/docs/architecture.md)
+
 ## 2026-10-25：当前源码入口与阅读练习
 
 本节固定到公开仓库提交 `22ddee3792402c3e70ec5f86a63c3e3e895a2f60`（提交时间 `2026-10-23T11:48:59Z`）。只对下面列出的文件和机制重新核对；后面的历史长文继续按各自快照阅读，不把新 HEAD 当作全部旧结论的重新验证。

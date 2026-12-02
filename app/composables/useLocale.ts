@@ -12,6 +12,19 @@ export const knowledgeLocaleOptions: Array<{
 
 const messages = {
   'zh-CN': {
+    mapPreview: '预览小节：{name}',
+    chapterMap: '章节学习导图',
+    mapCloseNode: '收起{name}',
+    mapOpenNode: '展开{name}',
+    mapHide: '收起导图',
+    mapShow: '查看导图',
+    mapGuide: '按顺序浏览章节。点标题进入，点旁边的箭头查看文章和小节。',
+    mapExpandAll: '全部展开',
+    mapCollapseAll: '收起分支',
+    mapZoomOut: '缩小',
+    mapZoomIn: '放大',
+    mapResetZoom: '恢复原始大小',
+
     readingTools: '阅读工具',
     startReading: '开始阅读',
     articleSources: '参考资料',
@@ -146,6 +159,20 @@ const messages = {
     diagramHelp: '滚轮缩放 · 拖拽移动 · 双击复位',
   },
   en: {
+    mapPreview: 'Preview section: {name}',
+    chapterMap: 'Chapter map',
+    mapCloseNode: 'Collapse {name}',
+    mapOpenNode: 'Expand {name}',
+    mapHide: 'Hide map',
+    mapShow: 'Show map',
+    mapGuide:
+      'Follow the chapters in order. Open a title to read, or use its arrow to explore lessons and sections.',
+    mapExpandAll: 'Expand all',
+    mapCollapseAll: 'Collapse branches',
+    mapZoomOut: 'Zoom out',
+    mapZoomIn: 'Zoom in',
+    mapResetZoom: 'Reset zoom',
+
     readingTools: 'Reading tools',
     startReading: 'Start reading',
     articleSources: 'Sources',
@@ -285,6 +312,19 @@ const messages = {
     diagramHelp: 'Wheel to zoom · Drag to pan · Double-click to reset',
   },
   'zh-TW': {
+    mapPreview: '預覽小節：{name}',
+    chapterMap: '章節學習導圖',
+    mapCloseNode: '收合{name}',
+    mapOpenNode: '展開{name}',
+    mapHide: '收合導圖',
+    mapShow: '查看導圖',
+    mapGuide: '依序瀏覽章節。點標題進入，點旁邊的箭頭查看文章和小節。',
+    mapExpandAll: '全部展開',
+    mapCollapseAll: '收合分支',
+    mapZoomOut: '縮小',
+    mapZoomIn: '放大',
+    mapResetZoom: '恢復原始大小',
+
     readingTools: '閱讀工具',
     startReading: '開始閱讀',
     articleSources: '參考資料',

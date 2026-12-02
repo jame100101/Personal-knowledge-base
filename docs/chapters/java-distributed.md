@@ -1,5 +1,7 @@
 # 分布式与微服务
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/item-16wgu89)
+
 ![分布式与微服务概览：故障与一致性、服务通信、发现与配置、网关与保护、事务与事件、版本与兼容](../../app/public/images/chapter-overviews/java-distributed.png)
 
 先理解部分失败和一致性取舍，再处理通信、发现、保护与跨服务流程；组件组合须核对兼容关系。

@@ -1,5 +1,7 @@
 # 缓存与搜索
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/item-1ppuc02)
+
 ![缓存与搜索概览：访问与瓶颈、本地缓存、Redis 缓存、搜索与索引、多级与一致性、热点与治理](../../app/public/images/chapter-overviews/java-cache.png)
 
 先用访问模式和性能证据说明需求，再选择缓存或搜索；始终检查失效、一致性和热点问题。

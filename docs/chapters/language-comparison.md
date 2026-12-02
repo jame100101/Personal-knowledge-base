@@ -1,5 +1,7 @@
 # TypeScript 跨语言对照
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/language-foundations/typescript-cross-language-comparison)
+
 ![TypeScript 跨语言对照概览：共同问题、JavaScript 对照、Java 对照、Python 对照、C++ 对照、能力与边界](../../app/public/images/chapter-overviews/language-comparison.png)
 
 先区分编译、类型检查与执行，再比较语言之间相似语法背后的不同约束；不把一种语言的规则直接套到另一种语言上。

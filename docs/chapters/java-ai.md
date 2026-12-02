@@ -1,5 +1,7 @@
 # Spring AI 集成
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/item-1jyk9pt/spring-ai)
+
 ![Spring AI 集成概览：模型调用、提示与输出、工具调用、检索增强、安全与评测、集成边界](../../app/public/images/chapter-overviews/java-ai.png)
 
 先接通模型调用，再组织提示、结构化结果和工具；检索增强、安全与评测需要在业务中分别验证。

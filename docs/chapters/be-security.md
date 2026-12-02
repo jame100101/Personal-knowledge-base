@@ -1,5 +1,7 @@
 # 身份、权限与安全
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/backend-knowledge/safety-0v1v1lt)
+
 ![身份、权限与安全概览：身份识别、权限检查、租户隔离、输入边界、验证与审计](../../app/public/images/chapter-overviews/be-security.png)
 
 先区分“你是谁”和“你能做什么”，再检查租户隔离和输入边界；登录成功不代表可以访问任意数据。

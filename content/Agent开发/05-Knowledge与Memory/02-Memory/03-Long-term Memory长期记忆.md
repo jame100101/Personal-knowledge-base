@@ -195,3 +195,9 @@ StoreBackend 的源码把 namespace 作为存储接口的一部分；实际权�
 2026-10-25 查阅。下面的链接支持本节的机制说明；练习场景和选型建议是本教程的教学设计。
 
 - [Deep Agents：跨 thread StoreBackend（固定源码）](https://github.com/langchain-ai/deepagents/blob/793ac5af081079977616fe1925b09670871121d3/libs/deepagents/deepagents/backends/store.py)
+
+## 开两条对话，检查谁能记起哪句话
+
+给用户甲开两条会话，让第一条记住一个测试偏好，再分别用第二条会话和用户乙查询。LangGraph 将随线程保存的短期状态与跨线程的长期存储分开。明确你要哪一种效果，记录使用的 thread ID 与用户命名空间，最后删除测试偏好并复查查询结果。
+
+[LangChain · 记忆的作用域](https://docs.langchain.com/oss/python/langgraph/memory)

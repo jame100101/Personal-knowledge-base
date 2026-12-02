@@ -1,5 +1,7 @@
 # 数据访问与事务
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/item-16ct6ps)
+
 ![数据访问与事务概览：连接与 SQL、MyBatis 映射、JPA 实体模型、事务边界、数据迁移、选型与验证](../../app/public/images/chapter-overviews/java-data-access.png)
 
 先理解连接和 SQL 执行，再比较映射与实体模型；事务边界、迁移和技术选择必须围绕实际业务。

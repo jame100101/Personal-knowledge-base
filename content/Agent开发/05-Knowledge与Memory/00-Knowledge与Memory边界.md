@@ -46,3 +46,9 @@ Knowledge 子系统负责 ingestion、chunking、index、embedding、hybrid retr
 2026-10-25 查阅。下面的链接支持本节的机制说明；练习场景和选型建议是本教程的教学设计。
 
 - [LangGraph：checkpointer 与 store 的分工](https://docs.langchain.com/oss/python/langgraph/persistence)
+
+## 同一个问题，答案该从哪里来？
+
+让助手回答“退款期限是多少”和“我喜欢怎样显示日期”。给第一问提供带版本的公开政策，给第二问提供用户明确保存的偏好，再用一条新对话重问。政策变更要能追到资料版本，个人偏好则要按用户取回。把两种结果的来源写出来，能帮助你选对检索范围和保存位置。
+
+[Anthropic · Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) [LangChain · 记忆的作用域](https://docs.langchain.com/oss/python/langgraph/memory)

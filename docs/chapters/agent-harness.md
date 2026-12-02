@@ -1,5 +1,7 @@
 # Agent Harness
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/agent-harness)
+
 ![Agent Harness概览：能力与边界、工具与权限、会话与上下文、执行与恢复、追踪与验证、扩展与钩子](../../app/public/images/chapter-overviews/agent-harness.png)
 
 先区分模型决策和模型外的运行支撑，再把工具、权限、会话、执行和恢复接起来；扩展点应有清晰边界。

@@ -1,8 +1,10 @@
 # Java 可选专项
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/item-1jyk9pt)
+
 ![Java 可选专项概览：前端与全栈、算法与设计、文档数据库、AI 集成](../../app/public/images/chapter-overviews/java-electives.png)
 
-先完成 Java 后端主线，再按项目需要选择专项；下面四条是并列选择，不要求按顺序全部学习。
+按手头项目挑一条分支。要把接口做成页面，读前端与全栈交付；遇到规模问题，读算法与复杂度；想调整文档结构，读 MongoDB；要让模型调用已有服务，读 Spring AI。
 
 ## 学习路线
 

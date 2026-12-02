@@ -1,5 +1,7 @@
 # 分布式与可靠性
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/backend-knowledge/item-03xhk7x)
+
 ![分布式与可靠性概览：消息与重复、可靠事件、幂等消费、一致性取舍、跨服务收尾、超时与保护](../../app/public/images/chapter-overviews/be-reliability.png)
 
 先承认消息可能重复、依赖可能失败，再设计可靠事件、跨服务收尾和过载保护，不把重试当成万能解法。

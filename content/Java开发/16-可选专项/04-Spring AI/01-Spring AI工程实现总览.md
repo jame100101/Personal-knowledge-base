@@ -39,7 +39,7 @@ Agent 原理请阅读 `Agent开发 / 02-Agent Loop`、`03-Context Engineering`�
 
 ## 先验证结构，再验证答案
 
-当前查阅的 Spring AI Getting Started 展示 2.0.2，2.0.x 支持 Boot 4.0.x 与 4.1.x。按 BOM 选择配套版本后，先运行一次没有工具的模型调用，再增加结构化返回，不要同时引入检索、记忆和工具循环，让错误难以定位。
+Spring AI 2.0.x 的版本文档列出 Boot 4.0.x 与 4.1.x。按 BOM 选择配套版本后，先运行一次没有工具的模型调用，再增加结构化返回，不要同时引入检索、记忆和工具循环，让错误难以定位。
 
 对上面的 Answer 做两道检查：第一道检查字段能否解析；第二道检查 sources 中的标识是否真实存在、当前用户能否读取、是否支持 summary 中的说法。故意给模型一段含虚构来源的输入，确认程序不会因为 Java record 构造成功就把答案标成已核实。
 
@@ -49,3 +49,9 @@ Agent 原理请阅读 `Agent开发 / 02-Agent Loop`、`03-Context Engineering`�
 
 - [Spring AI：版本配套与入门](https://docs.spring.io/spring-ai/reference/getting-started.html)
 - [Spring AI：结构化输出的保证范围](https://docs.spring.io/spring-ai/reference/api/structured-output-converter.html)
+
+## 给模型一个工具，究竟是谁执行了它？
+
+先做只读的“按订单号查状态”，在 Java 方法入口记一次调用。观察三份内容：模型请求使用的工具名和参数、应用实际执行得到的结果、模型读完结果生成的回答。Spring AI 把模型侧的选择和应用侧执行分开。权限、参数范围和敏感字段过滤应在应用侧落实。
+
+[Spring AI · 工具调用](https://docs.spring.io/spring-ai/reference/api/tools.html)

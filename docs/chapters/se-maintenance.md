@@ -1,5 +1,7 @@
 # 维护安全与改进
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/item-1rlxa84/safety-1y9ccii)
+
 ![维护安全与改进概览：重构与验证、技术债管理、兼容与演进、权限与安全、复盘与文档](../../app/public/images/chapter-overviews/se-maintenance.png)
 
 在保留行为的前提下改进结构，同时管理技术债和兼容性；把安全检查与故障复盘落实为可执行的改进。

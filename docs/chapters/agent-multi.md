@@ -1,5 +1,7 @@
 # 多 Agent 协作
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/multi-agent)
+
 ![多 Agent 协作概览：单体与协作、角色与契约、编排与依赖、共享与交接、停止与恢复、成本与验证](../../app/public/images/chapter-overviews/agent-multi.png)
 
 先判断是否真的需要多个 Agent，再明确角色和交接契约；编排、停止条件与失败恢复必须一起设计。

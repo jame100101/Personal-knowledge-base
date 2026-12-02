@@ -1,5 +1,7 @@
 # 软件工程综合实战
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/item-1rlxa84/item-1boun8y)
+
 ![软件工程综合实战概览：需求与验收、设计与拆分、实现与协作、测试与排错、发布与恢复、证据与复盘](../../app/public/images/chapter-overviews/se-practice.png)
 
 用收藏功能串起完整过程：需求、设计、实现与验证必须相互对应，最终交付可运行、可检查的成果。

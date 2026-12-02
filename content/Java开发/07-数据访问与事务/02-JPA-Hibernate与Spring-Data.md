@@ -96,6 +96,12 @@ class PurchaseOrder {
 - [ ] 能选择抓取策略。
 - [ ] 能处理乐观锁冲突。
 
+## 方法名里的 And 和 Or 最后查了什么？
+
+给仓库写一个按姓氏和激活状态查找的方法，准备三条数据，让每条只在其中一个条件上不同。先写下预期命中的 ID，再对照查询结果。Spring Data JPA 会按方法名中的属性和关键词派生查询。当方法名长到同事很难读懂组合条件时，用明确的 @Query 并保留这组测试。
+
+[Spring Data JPA · 查询方法](https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html)
+
 ## 参考资料
 
 - [Spring Data JPA Reference](https://docs.spring.io/spring-data/jpa/reference/jpa.html)

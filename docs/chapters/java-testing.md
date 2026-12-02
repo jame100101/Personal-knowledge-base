@@ -1,5 +1,7 @@
 # Java 测试与质量
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/item-0rapjd4)
+
 ![Java 测试与质量概览：行为与策略、单元与替身、集成与容器、接口与契约、性能与故障、回归与发布](../../app/public/images/chapter-overviews/java-testing.png)
 
 先明确要保护的行为，再安排单元、集成和契约检查；通过真实依赖与故障演练形成发布证据。

@@ -4,6 +4,7 @@ import path from 'node:path'
 import {
   excerpt,
   extractHeadings,
+  extractMapSections,
   parseFrontmatter,
   readingTime,
   renderMarkdown,
@@ -106,6 +107,27 @@ println!("observe");
         title: 'Lowest supported detail',
         id: 'lowest-supported-detail',
       },
+    ])
+  })
+
+  it('previews each section from its own prose with the same anchors as the article', () => {
+    const source = [
+      '## Topic',
+      '### Topic',
+      'Read **this** and `that`.',
+      '## Last',
+      '```js',
+      'const x = 1',
+      '```',
+    ].join('\n')
+    const sections = extractMapSections(source)
+    expect(sections.map(({ id }) => id)).toEqual(
+      extractHeadings(source).map(({ id }) => id),
+    )
+    expect(sections.map(({ preview }) => preview)).toEqual([
+      '',
+      'Read this and that.',
+      '',
     ])
   })
 

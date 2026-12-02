@@ -1,5 +1,7 @@
 # Coding Agent 源码研究
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/modern-agent-12eureu)
+
 ![Coding Agent 源码研究概览：版本与证据、入口与循环、工具与权限、会话与上下文、恢复与扩展、横向对照](../../app/public/images/chapter-overviews/agent-source.png)
 
 先确认公开证据和版本范围，再跟踪循环、工具、会话及上下文；把已证实实现和推断分开记录。

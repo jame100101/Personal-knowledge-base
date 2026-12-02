@@ -1,5 +1,7 @@
 # Java 性能工程
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/item-1mt6qx1)
+
 ![Java 性能工程概览：目标与容量、基准测量、定位瓶颈、提出假设、实施改动、复测与证据](../../app/public/images/chapter-overviews/java-performance.png)
 
 先明确目标并测量，再定位瓶颈和提出假设；每次只做可解释的改动，随后重新测量确认结果。

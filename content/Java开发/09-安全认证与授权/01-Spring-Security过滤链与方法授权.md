@@ -108,6 +108,12 @@ public class SecurityConfig {
 - [ ] 能实现对象级授权。
 - [ ] 能解释安全会话配置。
 
+## 把更具体的访问规则放在前面
+
+在练习服务给 /admin/reports 设置管理员权限，其他已登录用户只能访问普通页面。Spring Security 按声明顺序使用第一条匹配的请求规则。把通配规则移到前面，在测试里用普通账户重试，看看管理员规则是否还有机会生效。把期望的状态码固化成测试，再恢复正确顺序。
+
+[Spring Security · 请求授权](https://docs.spring.io/spring-security/reference/servlet/authorization/authorize-http-requests.html)
+
 ## 参考资料
 
 - [Spring Security Reference](https://docs.spring.io/spring-security/reference/index.html)

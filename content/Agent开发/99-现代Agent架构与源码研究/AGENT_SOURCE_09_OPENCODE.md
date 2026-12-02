@@ -4,6 +4,12 @@ OpenCode 不只包含终端界面，界面背后还有会话服务、工具、�
 
 <!-- evidence-update:2026-10-25 -->
 
+## 一次 step 的结果比“成功或失败”多在哪里？
+
+从 SessionStep 的 Outcome 类型开始。Completed 带有是否继续的标记，Retry 带有错误和重试决定，Compacted 和 OutputLimit 也有各自的结果。选其中两种，去 runner 的调用方找后续处理。这样能把“这一步结束了”和“整个会话完成了”区分开。
+
+[2026-12-02 核对的 anomalyco/opencode 文件](https://github.com/anomalyco/opencode/blob/569a8ae3193fb891a4873e6c35076518fd54efb0/packages/core/src/session/runner/step.ts)
+
 ## 2026-10-25：当前源码入口与阅读练习
 
 本节固定到公开仓库提交 `32b57015e5b491a789fba1534ecb472e676c9d8e`（提交时间 `2026-10-25T05:57:05Z`）。只对下面列出的文件和机制重新核对；后面的历史长文继续按各自快照阅读，不把新 HEAD 当作全部旧结论的重新验证。

@@ -92,3 +92,9 @@ flowchart LR
 - 能在预算耗尽、取消、重启和部分失败后给出一致状态；
 - 能用固定数据集比较变更前后成功率、成本、延迟和安全指标；
 - 能将版本敏感结论追溯到官方规范、原始论文或固定源码 commit。
+
+## 第一次做 Agent，先看清哪一步需要模型决定
+
+拿知识库搜索做起点。先手写“搜标题、取第一篇、显示链接”的固定流程，再允许模型根据第一次结果决定是否换词重搜。只加这一个选择，记录两次搜索词和最终引用。可以对照 Datawhale 的 Hello-Agents 入门章节和 Anthropic 的工作流示例，看看把决定权交给模型后，哪些错误需要额外观察。
+
+[Datawhale · Hello-Agents](https://github.com/datawhalechina/hello-agents) [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)

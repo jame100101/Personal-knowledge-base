@@ -1,5 +1,7 @@
 # Spring Framework
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/spring-framework)
+
 ![Spring Framework概览：产品分工、容器与注入、对象生命周期、代理与事务、事件与校验、缓存与调度](../../app/public/images/chapter-overviews/java-spring.png)
 
 先弄清 Spring 各产品的分工，再认识容器如何管理对象；接着学习代理、事务和常用基础设施能力。

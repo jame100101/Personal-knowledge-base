@@ -103,6 +103,12 @@ livenessProbe:
 - [ ] 能安全使用 Secret。
 - [ ] 能设计三种探针和优雅终止。
 
+## 应用还活着，但暂时接不了请求
+
+假设服务正在预热缓存。让 readiness 暂时失败，观察它是否退出匹配 Service 的就绪端点，再看进程有没有重启。readiness 管流量，liveness 连续失败达到阈值才触发容器重启。启动特别慢的服务还可以设 startup probe，成功后再让另两种探针接手。
+
+[Kubernetes · Pod 探针](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/)
+
 ## 参考资料
 
 - [Kubernetes Documentation](https://kubernetes.io/docs/home/)

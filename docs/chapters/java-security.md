@@ -1,5 +1,7 @@
 # Java 安全与权限
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/safety-01wmr16)
+
 ![Java 安全与权限概览：认证与授权、过滤链、协议与令牌、接口与输入、秘密与供应链、审计与验证](../../app/public/images/chapter-overviews/java-security.png)
 
 先理解认证、授权与过滤链，再学习协议和令牌；输入、秘密、依赖和审计都属于安全边界。

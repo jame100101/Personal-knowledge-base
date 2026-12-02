@@ -1,5 +1,7 @@
 # 软件工程
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/item-1rlxa84)
+
 ![软件工程概览：问题与需求、设计与拆分、版本与协作、测试与排错、构建与发布、维护与安全、综合实战](../../app/public/images/chapter-overviews/software-engineering.png)
 
 从一个收藏功能出发，先说清用户问题和验收标准，再完成设计、协作、验证与交付；实际开发可以反复返回前面的步骤。

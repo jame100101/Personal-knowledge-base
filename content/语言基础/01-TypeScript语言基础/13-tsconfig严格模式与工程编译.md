@@ -162,3 +162,8 @@ npx tsc --extendedDiagnostics
 - `source_type`: `TypeScript 官方文档`
 - `stability`: `fast-moving`
 
+## 升级到 6.0 后，生成的文件去了哪里？
+
+假设配置放在项目根，入口放在 `src/main.ts`，输出目录是 `dist`。TypeScript 6.0 通过 tsconfig 编译时，默认用配置所在目录作 rootDir，所以可能得到 `dist/src/main.js`。若发布脚本约定入口是 `dist/main.js`，把 rootDir 显式设成 `./src`，再用 `tsc --listEmittedFiles` 核对产物。只有命令行没有使用配置文件时，才沿用推断共同目录的行为。
+
+[TypeScript 6.0 发布说明](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html)

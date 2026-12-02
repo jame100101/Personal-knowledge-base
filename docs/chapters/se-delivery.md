@@ -1,5 +1,7 @@
 # 构建发布与运行
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/item-1rlxa84/item-1a3uovb)
+
 ![构建发布与运行概览：环境与依赖、可复现构建、持续集成、部署与发布、观察与回滚](../../app/public/images/chapter-overviews/se-delivery.png)
 
 让代码在一致的环境里构建和检查，再区分部署与发布；上线后观察真实行为，并准备恢复办法。

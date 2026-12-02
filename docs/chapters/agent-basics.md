@@ -1,5 +1,7 @@
 # Agent 基础
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/agent-basics)
+
 ![Agent 基础概览：任务与适用性、类型与分工、观察与行动、工具界面、工程边界](../../app/public/images/chapter-overviews/agent-basics.png)
 
 先判断任务是否需要 Agent，再区分聊天、工作流和自主循环；用一个小循环理解工具界面与工程边界。

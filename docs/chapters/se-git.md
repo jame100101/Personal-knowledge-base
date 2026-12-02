@@ -1,5 +1,7 @@
 # 版本管理与协作
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/item-1rlxa84/item-1w8d6uf)
+
 ![版本管理与协作概览：工作区与提交、分支与合并、冲突处理、代码评审、协作说明](../../app/public/images/chapter-overviews/se-git.png)
 
 先用提交记录一次清楚的修改，再练习分支、合并和评审，让协作者能理解变化并验证结果。

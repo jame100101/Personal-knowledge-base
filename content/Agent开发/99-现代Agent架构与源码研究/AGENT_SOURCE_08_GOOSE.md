@@ -4,6 +4,12 @@ Goose 的实现可以从一个 reply 的推进过程读起。先看操作怎样�
 
 <!-- evidence-update:2026-10-25 -->
 
+## 把 ACP 连线两端的角色标出来
+
+顺着架构文档画两张小图。第一张让编辑器通过 stdio 连到 goose 的 ACP 服务，第二张让 goose 把任务委派给外部 ACP Agent 作为 provider。在第二种情况下，外部 Agent 负责执行工具。先标清调用方向，再讨论谁接收工具结果，两种接法就不容易混在一起。
+
+[2026-12-02 核对的 aaif-goose/goose 文件](https://github.com/aaif-goose/goose/blob/8c075f52d5142f95a274ff8e737705682dd3a7dc/documentation/docs/goose-architecture/goose-architecture.md)
+
 ## 2026-10-25：当前源码入口与阅读练习
 
 本节固定到公开仓库提交 `2b17adc33a7176e701c2fef9578a5fc5834ea89a`（提交时间 `2026-10-24T17:41:22Z`）。只对下面列出的文件和机制重新核对；后面的历史长文继续按各自快照阅读，不把新 HEAD 当作全部旧结论的重新验证。

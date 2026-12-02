@@ -5,9 +5,7 @@ import {
   findFolderPath,
   buildBreadcrumbs,
   documentPublicPath,
-  folderPublicPath,
   resolveKnowledgePath,
-  orderedFolderEntries,
   sortDocuments,
   sortFolders,
 } from '~/utils/folders'
@@ -37,9 +35,6 @@ const folderDocuments = computed(() =>
   documents.value
     .filter((item) => item.folder_id === folder.value?.id)
     .sort(sortDocuments),
-)
-const folderEntries = computed(() =>
-  orderedFolderEntries(childFolders.value, folderDocuments.value),
 )
 const siblings = computed(() =>
   documents.value
@@ -124,8 +119,12 @@ useHead(() => ({
       </header>
       <ReadingTools :source="document.content" @size="readingSize = $event" />
       <ChapterOverview
-        v-if="chapterOverview && currentIndex === 0"
-        :chapter="chapterOverview"
+        v-if="folder"
+        :key="document.id"
+        :folder="folder"
+        :summary="chapterOverview?.summary"
+        :compact="currentIndex !== 0"
+        :current="document.id"
       />
       <div id="article-body" class="article-body" tabindex="-1">
         <MarkdownRenderer :source="document.content" />
@@ -179,40 +178,11 @@ useHead(() => ({
         ><span>{{ folderDocuments.length }} {{ t('documents') }}</span>
       </div>
     </header>
-    <ChapterOverview v-if="chapterOverview" :chapter="chapterOverview" />
-    <section>
-      <div class="section-title">
-        <h2>{{ t('readingOrder') }}</h2>
-        <span>{{ folderEntries.length }}</span>
-      </div>
-      <div v-if="folderEntries.length" class="document-list learning-order">
-        <NuxtLink
-          v-for="entry in folderEntries"
-          :key="`${entry.kind}-${entry.item.id}`"
-          :to="
-            entry.kind === 'folder'
-              ? folderPublicPath(entry.item.id, folders)
-              : documentPublicPath(entry.item, folders)
-          "
-        >
-          <span v-if="entry.kind === 'folder'" class="mini-folder"
-            ><Folder :size="16"
-          /></span>
-          <FileText v-else :size="16" />
-          <span>
-            <strong>{{
-              entry.kind === 'folder' ? entry.item.name : entry.item.title
-            }}</strong>
-            <small>{{ entry.item.description }}</small>
-          </span>
-          <ArrowRight v-if="entry.kind === 'folder'" class="entry-arrow" :size="15" />
-          <time v-else>{{
-            new Date(entry.item.updated_at).toLocaleDateString(dateLocale)
-          }}</time>
-        </NuxtLink>
-      </div>
-      <div v-else class="empty-state">{{ t('emptyFolder') }}</div>
-    </section>
+    <ChapterOverview
+      :key="folder.id"
+      :folder="folder"
+      :summary="chapterOverview?.summary"
+    />
   </section>
 </template>
 
@@ -386,116 +356,6 @@ useHead(() => ({
 .folder-page section {
   margin-top: 45px;
 }
-.section-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 13px;
-}
-.section-title h2 {
-  margin: 0;
-  font-size: 17px;
-}
-.section-title > span {
-  color: var(--kb-text-subtle);
-  font: 10px monospace;
-}
-.child-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 9px;
-}
-.child-grid a {
-  min-width: 0;
-  min-height: 76px;
-  display: grid;
-  grid-template-columns: 34px 1fr 20px;
-  align-items: center;
-  gap: 10px;
-  padding: 12px;
-  border: 1px solid var(--kb-border);
-  border-radius: var(--kb-radius-md);
-  background: var(--kb-surface);
-  color: var(--kb-text-muted);
-}
-.child-grid a:hover {
-  border-color: var(--kb-border-strong);
-  background: var(--kb-surface-hover);
-}
-.mini-folder {
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--kb-icon-tile-border);
-  border-radius: 6px;
-  background: var(--kb-icon-tile-bg);
-  color: var(--kb-accent);
-}
-.child-grid a > span:nth-child(2),
-.document-list a > span {
-  min-width: 0;
-  display: grid;
-  gap: 5px;
-}
-.child-grid strong,
-.child-grid small,
-.document-list strong,
-.document-list small {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.child-grid strong,
-.document-list strong {
-  color: var(--kb-text);
-  font-size: 13px;
-}
-.child-grid small,
-.document-list small {
-  color: var(--kb-text-subtle);
-  font-size: 11px;
-}
-.document-list {
-  border: 1px solid var(--kb-border);
-  border-radius: var(--kb-radius-md);
-  background: var(--kb-surface);
-  padding: 5px;
-}
-.document-list a {
-  min-height: 65px;
-  display: grid;
-  grid-template-columns: 25px 1fr 90px;
-  align-items: center;
-  gap: 9px;
-  padding: 8px 11px;
-  border-radius: 7px;
-  color: var(--kb-text-muted);
-}
-.document-list a > .mini-folder {
-  width: 25px;
-  height: 25px;
-}
-.document-list a:hover {
-  background: var(--kb-surface-hover);
-}
-.document-list time {
-  color: var(--kb-text-subtle);
-  font: 10px monospace;
-  text-align: right;
-}
-@media (max-width: 1180px) {
-  .reader-grid {
-    grid-template-columns: minmax(0, var(--kb-content-width));
-  }
-  .reader-grid > aside {
-    position: static;
-    order: -1;
-    margin-top: 0;
-    max-height: none;
-    overflow: visible;
-  }
-}
 @media (max-width: 640px) {
   .reader-grid,
   .folder-page {
@@ -504,16 +364,6 @@ useHead(() => ({
   }
   .document-header {
     padding-top: 35px;
-  }
-  .child-grid {
-    grid-template-columns: 1fr;
-  }
-  .document-list a {
-    grid-template-columns: 25px 1fr;
-  }
-  .document-list time,
-  .document-list .entry-arrow {
-    display: none;
   }
 }
 
@@ -526,19 +376,16 @@ useHead(() => ({
 .folder-stats {
   font-size: 12px;
 }
-.child-grid a strong,
-.document-list a strong {
-  font-size: 15px;
-  white-space: normal;
-  line-height: 1.5;
-}
-.child-grid a small,
-.document-list a small {
-  font-size: 13px;
-  line-height: 1.6;
-}
 @media (max-width: 1180px) {
+  .reader-grid > aside {
+    position: static;
+    order: -1;
+    margin-top: 0;
+    max-height: none;
+    overflow: visible;
+  }
   .reader-grid {
+    grid-template-columns: minmax(0, var(--kb-content-width));
     row-gap: 24px;
     max-width: 868px;
   }
@@ -562,10 +409,6 @@ useHead(() => ({
   .document-nav strong {
     white-space: normal;
     line-height: 1.5;
-  }
-  .child-grid a,
-  .document-list a {
-    padding: 14px 12px;
   }
 }
 

@@ -1,5 +1,7 @@
 # 语言基础
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/language-foundations)
+
 ![语言基础概览：环境与运行、变量与数据、函数与类型、模块与异步、测试与项目、跨语言对照](../../app/public/images/chapter-overviews/language.png)
 
 先用 TypeScript 建立编程模型，再带着同一个问题比较其他语言；类型检查与运行时行为要分开理解。

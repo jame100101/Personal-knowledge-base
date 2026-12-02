@@ -37,3 +37,9 @@
 比较时记录同一环境、同一预算和检查器版本。模型输出有波动时，按预算重复运行并报告分布，而不是只挑一次最好结果。零回退是发布规则，不是有限测试已经证明未来绝不会出错。上线后仍靠小流量观察、可定位日志和回滚限制影响。
 
 对照阅读：[AI Agents in Depth 第 8 章](https://github.com/bojieli/ai-agent-book/blob/4dc4429d56ff9c5d7cc7dcbc971cfcd6a618d674/book/chapter8.md)。
+
+## 给修改后的提示留一组没见过的题
+
+每次修提示时，先把引发改动的失败样本加入开发集，再从其他任务里留出一组题用于验收。对旧版、新版使用相同工具和起始数据，重复评测并保留轨迹。如果只修好了开发题，或工具调用成本明显增加，就有理由暂缓替换。可以同时维护能力评测和已知能力的回归评测。
+
+[Anthropic · Agent 评测](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)

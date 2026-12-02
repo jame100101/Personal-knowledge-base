@@ -83,3 +83,9 @@ ACP 官方文档当前把 v1 标成 Latest、v2 标成 Draft。v1 仍有自己�
 - [MCP 2026-07-28：规范变更](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
 - [ACP v1：初始化](https://agentclientprotocol.com/protocol/v1/initialization)
 - [A2A：当前规范](https://a2a-protocol.org/latest/specification/)
+
+## 模拟旧客户端接新服务
+
+先列出客户端和服务端实际支持的修订版，再决定第一步发什么。MCP 的 2025-11-25 版通过 initialize 协商，2026-07-28 版可通过 server/discover 获取服务说明，每个请求自己携带协议元数据。调试时保存修订号和请求方法，再去看 SDK 的兼容分支。业务对话的记忆仍由应用管理。
+
+[MCP TypeScript SDK · 协议版本](https://ts.sdk.modelcontextprotocol.io/v2/protocol-versions)

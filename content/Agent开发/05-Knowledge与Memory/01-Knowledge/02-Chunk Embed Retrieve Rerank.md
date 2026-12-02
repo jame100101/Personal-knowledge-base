@@ -107,3 +107,9 @@ Haystack 的 DocumentJoiner 可以把不同检索器的结果合并，RRF 用排
 
 - [Haystack：DocumentJoiner 与 RRF](https://docs.haystack.deepset.ai/docs/documentjoiner)
 - [Sentence Transformers：Cross-Encoder](https://www.sbert.net/examples/cross_encoder/applications/README.html)
+
+## 一段只有数字的摘录，搜得到吗？
+
+假设财报片段只写“本季增长 8%”。给它加上来源公司的名称、季度和指标，再为同一份样本分别建索引。用读者可能提出的具体问题查询，记录原文片段有没有进入前几名。Anthropic 的 contextual retrieval 在索引前给片段补上下文；这里的 8% 是练习数据，回答仍需回引原段。
+
+[Anthropic · Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval)

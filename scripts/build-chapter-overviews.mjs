@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { slugify } from '../app/utils/slug.ts'
 import { fileURLToPath } from 'node:url'
 import {
   rootSequence,
@@ -13,6 +14,15 @@ const catalog = JSON.parse(
 )
 const bySource = new Map(catalog.map((c) => [c.sourceDirectory, c]))
 const fallbackOrder = (name) => Number(name.match(/^\d+/)?.[0] || 100) * 10
+const byKey = new Map(catalog.map((chapter) => [chapter.key, chapter]))
+function onlineMapUrl(chapter) {
+  const parts = chapter.key.split('/')
+  const slugs = parts.map((name, index) => {
+    const key = parts.slice(0, index + 1).join('/')
+    return byKey.get(key)?.publicSlug || slugify(name)
+  })
+  return 'https://knowledge.damnatiox.com/knowledge/' + slugs.join('/')
+}
 function chapterOrder(c) {
   const [, area, ...parts] = c.sourceDirectory.split('/')
   return parts.length
@@ -60,7 +70,7 @@ for (const c of catalog) {
   }
   entries.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'zh-CN'))
   const alt = `${c.title}概览：${c.modules.join('、')}`
-  const doc = `# ${c.title}\n\n![${alt}](../../app/public${c.image})\n\n${c.summary}\n\n## 学习路线\n\n\`\`\`mermaid\n${flow(c)}\n\`\`\`\n\n${c.mode === 'choices' ? '各分支是按需选择的方向，不表示必须依次完成。' : '箭头表示本章概念的推荐学习顺序，不表示实际系统只允许单向运行。框架与方案对照中的选项可以按项目需要选择。'}\n\n## 本章核心模块\n\n${c.modules.map((m, i) => `${i + 1}. **${m}**`).join('\n')}\n\n## 按课程顺序阅读\n\n${entries.map((e, i) => `${i + 1}. [${e.title}](<${e.href}>) · ${e.type}`).join('\n')}\n\n[返回全部章节](README.md)\n`
+  const doc = `# ${c.title}\n\n[打开本章交互导图](${onlineMapUrl(c)})\n\n![${alt}](../../app/public${c.image})\n\n${c.summary}\n\n## 学习路线\n\n\`\`\`mermaid\n${flow(c)}\n\`\`\`\n\n${c.mode === 'choices' ? '各分支是按需选择的方向，不表示必须依次完成。' : '箭头表示本章概念的推荐学习顺序，不表示实际系统只允许单向运行。框架与方案对照中的选项可以按项目需要选择。'}\n\n## 本章核心模块\n\n${c.modules.map((m, i) => `${i + 1}. **${m}**`).join('\n')}\n\n## 按课程顺序阅读\n\n${entries.map((e, i) => `${i + 1}. [${e.title}](<${e.href}>) · ${e.type}`).join('\n')}\n\n[返回全部章节](README.md)\n`
   await fs.writeFile(path.join(root, 'docs/chapters', c.id + '.md'), doc)
 }
 const lines = [

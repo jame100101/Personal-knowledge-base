@@ -1,5 +1,7 @@
 # Browser Runtime
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/tools-runtime-1g79bvi/browser-runtime)
+
 ![Browser Runtime概览：页面观察、动作选择、可靠定位、等待与验证、失败恢复、日志与评测](../../app/public/images/chapter-overviews/agent-browser.png)
 
 先观察当前页面，再选择可验证的动作；用稳定定位、等待条件和失败恢复组织循环，并保留评测证据。

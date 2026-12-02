@@ -268,32 +268,58 @@ export type MarkdownHeading = {
   id: string
 }
 
+type MarkdownToken = ReturnType<typeof md.parse>[number]
+type MapSection = MarkdownHeading & { preview: string }
+
+function plainInline(token: MarkdownToken | undefined): string {
+  return (token?.children || [])
+    .map((child) => {
+      if (child.type === 'text' || child.type === 'code_inline') return child.content
+      if (child.type === 'softbreak' || child.type === 'hardbreak') return ' '
+      return ''
+    })
+    .join('')
+    .trim()
+}
+
+function readHeading(
+  token: MarkdownToken,
+  inline: MarkdownToken | undefined,
+): MarkdownHeading | undefined {
+  if (token.type !== 'heading_open') return
+  const level = Number(token.tag.slice(1))
+  const title = plainInline(inline)
+  if (level < 2 || level > 6 || !title) return
+  // Reuse the anchor plugin's final ID, including its suffix for repeated titles.
+  return { level, title, id: token.attrGet('id') || slugify(title) }
+}
+
 export function extractHeadings(source: string): MarkdownHeading[] {
   const tokens = md.parse(source, {})
   const headings: MarkdownHeading[] = []
-
   tokens.forEach((token, index) => {
-    if (token.type !== 'heading_open') return
-    const level = Number(token.tag.slice(1))
-    // The document title is already rendered by the page header. Index every
-    // content heading below it so deeper source-analysis sections are not lost.
-    if (level < 2 || level > 6) return
-
-    const inline = tokens[index + 1]
-    const title = (inline?.children || [])
-      .filter((child) => child.type === 'text' || child.type === 'code_inline')
-      .map((child) => child.content)
-      .join('')
-      .trim()
-    if (!title) return
-
-    // markdown-it-anchor has already assigned the final, deduplicated id to
-    // the opening token. Reusing it keeps the TOC link exactly aligned with
-    // the rendered heading, including repeated titles.
-    headings.push({ level, title, id: token.attrGet('id') || slugify(title) })
+    const heading = readHeading(token, tokens[index + 1])
+    if (heading) headings.push(heading)
   })
-
   return headings
+}
+
+export function extractMapSections(source: string): MapSection[] {
+  const sections: MapSection[] = []
+  const tokens = md.parse(source, {})
+  let section: MapSection | undefined
+  tokens.forEach((token, index) => {
+    if (token.type === 'heading_open') {
+      const heading = readHeading(token, tokens[index + 1])
+      section = heading ? { ...heading, preview: '' } : undefined
+      if (section) sections.push(section)
+    } else if (section && !section.preview && token.type === 'paragraph_open') {
+      const text = Array.from(plainInline(tokens[index + 1]))
+      section.preview =
+        text.length > 160 ? text.slice(0, 160).join('') + '…' : text.join('')
+    }
+  })
+  return sections
 }
 
 export function readingTime(source: string): number {

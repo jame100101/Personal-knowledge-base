@@ -1,5 +1,7 @@
 # 双框架实战与选型
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/item-037mg6f/item-0hn80xd)
+
 ![双框架实战与选型概览：统一需求、Vue 实现、React 实现、行为验证、成本与选型](../../app/public/images/chapter-overviews/fe-practice.png)
 
 用同一个文章搜索需求分别实践 Vue 和 React，比较交互、数据流与维护成本，再给出有依据的选择。

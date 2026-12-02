@@ -4,6 +4,12 @@ Hermes Agent 涉及模型适配、工具、技能和多种交互入口。可以�
 
 <!-- evidence-update:2026-10-25 -->
 
+## 从两个调用入口选一个开始追
+
+维护者在 Agent Loop Internals 中对比了 chat 和 run_conversation。前者示例直接拿最终字符串，后者还返回消息、元数据和用量。若题目是“回答了什么”，先看前者；若要核对调用经过哪些消息、花了多少预算，先找后者的返回值。读同一个循环也可以从不同的问题出发。
+
+[2026-12-02 核对的 NousResearch/hermes-agent 文件](https://github.com/NousResearch/hermes-agent/blob/25221444d63fb0e256b2a39feb8b081b4cfac582/website/docs/developer-guide/agent-loop.md)
+
 ## 2026-10-25：当前源码入口与阅读练习
 
 本节固定到公开仓库提交 `4ea8d23cc9f527332ccb1d55359b27741b6ea51b`（提交时间 `2026-10-25T02:56:21Z`）。只对下面列出的文件和机制重新核对；后面的历史长文继续按各自快照阅读，不把新 HEAD 当作全部旧结论的重新验证。

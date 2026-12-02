@@ -1,5 +1,7 @@
 # TypeScript 基础
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/language-foundations/typescript-language-foundations)
+
 ![TypeScript 基础概览：运行与编译、变量与数据、函数与对象、联合与收窄、泛型与类型运算、模块与异步、工程与实战](../../app/public/images/chapter-overviews/language-typescript.png)
 
 先运行一段程序，再理解数据与函数；掌握日常类型表达后，再进入泛型、类型运算和工程实践。

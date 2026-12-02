@@ -1,5 +1,7 @@
 # Agent Loop
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/agent-loop)
+
 ![Agent Loop概览：输入与状态、模型决策、结果解析、计划与调度、动作与反馈、终止与恢复](../../app/public/images/chapter-overviews/agent-loop.png)
 
 从最小循环出发，明确输入、状态、决策和动作；再加入计划、调度、终止与错误处理，避免无界运行。

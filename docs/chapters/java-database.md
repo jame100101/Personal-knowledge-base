@@ -1,5 +1,7 @@
 # 关系型数据库
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/item-1jj54kb)
+
 ![关系型数据库概览：关系模型、约束与 SQL、事务与隔离、索引与计划、MySQL 实践、PostgreSQL 对照](../../app/public/images/chapter-overviews/java-database.png)
 
 先建立表、约束、查询与事务模型，再比较 MySQL 和 PostgreSQL；根据执行计划判断优化方向。

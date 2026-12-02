@@ -109,6 +109,12 @@ class ClientAutoConfiguration {
 - [ ] 能确定属性最终来源与优先级。
 - [ ] 能按兼容矩阵选择 Boot/JDK。
 
+## 启动失败时先对齐运行环境
+
+如果项目选 Boot 4.2.0，把 IDE 的运行 JDK、构建工具实际使用的 JVM 和部署镜像中的 Java 版本分别记下来。官方范围是 Java 17 至 27，Framework 最低 7.1.0，Maven 至少 3.6.3。一次只改一个明显不符合的条件，重新运行同一份构件，排错线索会清楚得多。
+
+[Spring Boot · 系统要求](https://docs.spring.io/spring-boot/system-requirements.html)
+
 ## 参考资料
 
 - [Spring Boot Reference](https://docs.spring.io/spring-boot/reference/)

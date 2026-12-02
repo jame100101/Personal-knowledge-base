@@ -1,5 +1,7 @@
 # 前端与全栈交付
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/item-1jyk9pt/shipping-03er0tp)
+
 ![前端与全栈交付概览：网页结构、样式与布局、事件与异步、类型与组件、接口与认证、测试与交付](../../app/public/images/chapter-overviews/java-fullstack.png)
 
 从网页结构、样式和交互开始，再使用 TypeScript 与 Vue 组织界面，最后与后端契约和部署环境连通。

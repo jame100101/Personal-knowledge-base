@@ -1,5 +1,7 @@
 # 应用架构与模块化单体
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/item-0g217yj)
+
 ![应用架构与模块化单体概览：职责与分层、按业务分模块、模块边界验证、事务与事件、幂等与恢复、服务拆分判断](../../app/public/images/chapter-overviews/java-modularity.png)
 
 先在一个应用中把模块边界守住，再处理事务与事件；只有证据表明需要独立服务时，才讨论拆分。

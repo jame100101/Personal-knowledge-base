@@ -1,5 +1,7 @@
 # Java 语言与核心 API
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/java-api-0e7fam5)
+
 ![Java 语言与核心 API概览：环境与语法、类与对象、异常与常用库、泛型与集合、反射与注解、文件与输入输出、数据库访问](../../app/public/images/chapter-overviews/java-core.png)
 
 从编译运行、变量和方法开始，逐步建立对象与异常模型；学会泛型后再组织集合，并连接文件与数据库。

@@ -146,3 +146,9 @@ List<Order> newest = orders.stream()
 ## 补充实验与适用边界
 
 `List.copyOf` 是结构层面的不可修改快照，元素若本身可变，仍与原集合共享对象。Stream 的实现还可能优化掉对最终结果无影响的阶段，例如某些 `count()` 不必逐项执行 `map()`；不要把必要业务副作用藏在中间操作里。
+
+## 不可修改的列表，里面的对象还能改吗？
+
+建立一个装有可变对象的 ArrayList，用 List.copyOf 得到副本。往原列表再加一项，副本的长度不会跟着变。接着改第一个对象的字段，再从副本读取它：两个列表仍然引用同一个对象。这里复制的是元素序列，如果需要连对象状态也隔离，就要另行设计副本。
+
+[Java 25 · List API](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html)

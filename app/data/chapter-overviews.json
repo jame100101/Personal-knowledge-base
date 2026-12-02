@@ -439,6 +439,7 @@
   },
   {
     "id": "java-core",
+    "publicSlug": "java-api-0e7fam5",
     "key": "Java开发/Java语言与核心API",
     "sourceDirectory": "content/Java开发/01-Java语言与核心API",
     "title": "Java 语言与核心 API",
@@ -699,7 +700,7 @@
     "key": "Java开发/可选专项",
     "sourceDirectory": "content/Java开发/16-可选专项",
     "title": "Java 可选专项",
-    "summary": "先完成 Java 后端主线，再按项目需要选择专项；下面四条是并列选择，不要求按顺序全部学习。",
+    "summary": "按手头项目挑一条分支。要把接口做成页面，读前端与全栈交付；遇到规模问题，读算法与复杂度；想调整文档结构，读 MongoDB；要让模型调用已有服务，读 Spring AI。",
     "modules": ["前端与全栈", "算法与设计", "文档数据库", "AI 集成"],
     "mode": "choices",
     "image": "/images/chapter-overviews/java-electives.png"
@@ -1063,6 +1064,7 @@
   },
   {
     "id": "agent-endtoend",
+    "publicSlug": "agent-1tkl85v",
     "key": "Agent开发/完整Agent链路与架构对照",
     "sourceDirectory": "content/Agent开发/14-完整Agent链路与架构对照",
     "title": "完整 Agent 链路",

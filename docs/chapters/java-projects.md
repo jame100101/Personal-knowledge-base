@@ -1,5 +1,7 @@
 # Java 项目阶梯
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/item-1avij8l)
+
 ![Java 项目阶梯概览：基础服务、数据与接口、模块化单体、可靠事件、高可用平台、验收与作品集](../../app/public/images/chapter-overviews/java-projects.png)
 
 从能运行的小服务逐步增加数据、测试和架构要求；任务系统、订单系统和高可用平台是递进练习，不要求一步到位。

@@ -103,3 +103,8 @@ TypeScript 可以用索引签名/联合描述动态属性，但若 key 来自任
 
 参考：[TypeScript for JavaScript Programmers](https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html)、[MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)、[MDN Data Types](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures)。
 
+## 删掉类型后，哪一行还会执行？
+
+给函数传入 JSON 解析的结果，先把它存为 `unknown`。想读取字符串长度，可以写一个类型断言，也可以先做 `typeof` 判断。各编译一次，对照生成的 JavaScript，再传入数字。断言会在编译后消失，判断会保留。这样就能解释为什么接口声明写得再完整，来自网络的数据也仍需要校验。
+
+[TypeScript Handbook · Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)

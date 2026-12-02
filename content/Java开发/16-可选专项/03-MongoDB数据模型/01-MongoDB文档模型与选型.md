@@ -27,3 +27,9 @@ MongoDB 适合以文档聚合读取/写入、schema 演进与水平扩展需求�
 2026-10-25 查阅。下面的链接支持本节的机制说明；练习场景和选型建议是本教程的教学设计。
 
 - [MongoDB：数据建模与嵌入/引用取舍](https://www.mongodb.com/docs/manual/data-modeling/best-practices/)
+
+## 把最近三条评论和全部评论分开想
+
+假设文章页总是显示最近三条评论，但历史评论可能一直增长。先列出两种读取方式，以及编辑一条评论要改哪些地方。把常一起读取、数量有上界的数据放在同一文档值得评估；持续增长的完整集合可以单独存并引用文章。实际选择要看读写频率、大小限制和更新成本。
+
+[MongoDB · 数据建模](https://www.mongodb.com/docs/manual/data-modeling/concepts/embedding-vs-references/)

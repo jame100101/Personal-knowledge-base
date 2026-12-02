@@ -1,5 +1,7 @@
 # 后端项目实战与选型
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/backend-knowledge/item-1th73pq)
+
 ![后端项目实战与选型概览：需求与约束、订单与库存、幂等与事件、故障与验证、容量与取舍、决策记录](../../app/public/images/chapter-overviews/be-practice.png)
 
 用订单、库存和可靠事件串起后端知识，再根据约束估算容量、记录取舍，并检查失败路径。

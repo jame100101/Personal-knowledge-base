@@ -1,5 +1,7 @@
 # 知识与记忆
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/knowledge-memory-061rtko)
+
 ![知识与记忆概览：外部知识、会话历史、短期状态、长期记忆、当前上下文](../../app/public/images/chapter-overviews/agent-knowledge-memory.png)
 
 先区分外部知识、跨轮记忆、历史记录和当前上下文，再决定哪些信息应该检索、保存或装配到本轮请求。

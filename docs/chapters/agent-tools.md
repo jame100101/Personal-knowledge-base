@@ -1,5 +1,7 @@
 # Tools 与 Runtime
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/tools-runtime-1g79bvi)
+
 ![Tools 与 Runtime概览：工具与接口、调用与执行、权限与幂等、结果与证据、终端与文件、浏览器扩展](../../app/public/images/chapter-overviews/agent-tools.png)
 
 先区分工具声明、调用请求和实际执行，再检查权限、结果与失败；终端、文件和浏览器各有运行边界。

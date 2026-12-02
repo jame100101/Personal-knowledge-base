@@ -1,5 +1,7 @@
 # Vue 从入门到原理
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/item-037mg6f/vue-09mvhwv)
+
 ![Vue 从入门到原理概览：模板与组件、响应式数据、计算与监听、请求与清理、通信与共享、渲染与性能](../../app/public/images/chapter-overviews/fe-vue.png)
 
 从文章筛选组件开始，先弄懂数据怎样驱动界面，再处理副作用、共享状态与渲染性能。

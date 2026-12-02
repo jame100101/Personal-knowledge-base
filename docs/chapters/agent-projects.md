@@ -1,5 +1,7 @@
 # Agent 项目阶梯
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/project-ladder)
+
 ![Agent 项目阶梯概览：最小循环、工具执行、上下文管理、检索与记忆、运行与评测、生产交付](../../app/public/images/chapter-overviews/agent-projects.png)
 
 按 P0–P7 逐步练习，让每一步都有可以运行和验证的成果；先做可靠的小系统，再增加工具、检索和生产约束。

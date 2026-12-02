@@ -90,6 +90,12 @@ rabbitTemplate.convertAndSend("orders.exchange", "orders.created", event,
 - [ ] 能治理死信。
 - [ ] 能按语义选择 broker。
 
+## 发布者收到确认，消费者已经处理完了吗？
+
+画三列，分别代表发送程序、RabbitMQ、消费程序。发布确认发生在前两列之间，消费确认发生在后两列之间。把消费程序暂时停掉，向已绑定的队列发一条消息，发送端仍可收到发布确认。交付验收时分别看队列是否接收，以及业务记录是否落地。
+
+[RabbitMQ · 消费确认与发布确认](https://www.rabbitmq.com/docs/confirms)
+
 ## 参考资料
 
 - [RabbitMQ Documentation](https://www.rabbitmq.com/docs)

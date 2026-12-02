@@ -37,3 +37,9 @@ Spring Modulith 基于 Spring Boot 应用的 package 结构发现 application mo
 2026-10-25 查阅。下面的链接支持本节的机制说明；练习场景和选型建议是本教程的教学设计。
 
 - [Spring Modulith：事件发布登记与恢复](https://docs.spring.io/spring-modulith/reference/events.html)
+
+## 用一次结构测试找出反向依赖
+
+在练习分支让订单模块直接引用库存模块未开放的内部类，然后执行 ApplicationModules.of(应用入口类).verify()。读错误信息指出的源类和目标类，再改用对方公开的接口。Spring Modulith 的验证还能检查模块循环依赖，把它加进测试后，下次跨过同一条边界时就能早点发现。
+
+[Spring Modulith · 结构验证](https://docs.spring.io/spring-modulith/reference/verification.html)

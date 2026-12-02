@@ -1,5 +1,7 @@
 # Java 开源架构研究
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/item-09o0m0a)
+
 ![Java 开源架构研究概览：版本与证据、启动与请求、模块与依赖、数据与事务、安全与运行、横向对照](../../app/public/images/chapter-overviews/java-source.png)
 
 带着固定问题进入源码，先确认版本和证据，再追踪请求、数据与模块边界；不同项目用同一框架比较。

@@ -92,3 +92,8 @@ flowchart TD
 - `source_type`: `TypeScript 官方文档、官方博客`
 - `stability`: `fast-moving`
 
+## 想试 7.1，先检查运行环境
+
+微软的 7.1 Beta 公告给 target 和 lib 增加了 es2026 选项。在独立练习分支里比较两种配置：target 会影响编译器如何输出语法，lib 描述类型检查时可用的 API。把 lib 调高后某个方法能通过检查，仍要在项目支持的最旧运行环境里试一次。公告里的预览功能要按你安装的编译器版本验证。
+
+[微软 · TypeScript 7.1 Beta](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/) [TypeScript · lib](https://www.typescriptlang.org/tsconfig/lib.html)

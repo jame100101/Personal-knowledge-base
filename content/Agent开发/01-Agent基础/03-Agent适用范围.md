@@ -117,3 +117,9 @@ flowchart TD
 先收集 30～100 个真实任务样本，建立普通 LLM 或 Workflow 基线，再比较 Agent 版本的任务完成率、人工接管率、P95 延迟、单任务成本和副作用错误。若 Agent 只提升了语言流畅度，却显著增加路径波动与运维成本，应回退到更简单结构。
 
 参考：[OpenAI Agent 构建指南](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)与 [Anthropic Agent 模式](https://www.anthropic.com/engineering/building-effective-agents)都建议从简单方案开始，只在任务复杂度确实需要时增加 Agent 控制。
+
+## 用同一道题比较固定流程和 Agent
+
+给两种实现同一份小书目和三个问题：一个有准确书名，一个只记得别名，一个根本没有答案。固定流程只搜一次，Agent 可以改词再查。记录答对几题、引用哪条记录和用了多少次调用。如果多出的步骤没有改善结果，下一轮就先回头查搜索质量。
+
+[Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)

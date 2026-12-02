@@ -1,5 +1,7 @@
 # Skills 与协议
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/skills-protocols-0v4jrvg)
+
 ![Skills 与协议概览：概念边界、技能说明、渐进加载、冒烟验证、工具协议、Agent 互操作](../../app/public/images/chapter-overviews/agent-skills.png)
 
 先区分可复用做法、可执行工具和互操作协议，再学习技能加载与验证；MCP、A2A、ACP 处理的边界并不相同。

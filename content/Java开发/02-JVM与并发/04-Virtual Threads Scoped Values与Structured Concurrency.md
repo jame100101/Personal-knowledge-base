@@ -58,3 +58,9 @@ try (var scope = StructuredTaskScope.open()) {
 ## 4. 验证
 
 模拟一个子任务失败、deadline、父任务取消与 scoped binding；确认兄弟任务处理、异常传播、资源关闭和 thread dump/JFR 可观察性。生产基线若禁用 preview，使用稳定 Executor/Future 设计并把迁移封装在边界内。
+
+## 读虚拟线程的旧建议，先看 JDK 版本
+
+早期虚拟线程在 synchronized 区域里阻塞时，可能连带占住承载它的平台线程。JDK 24 交付的 JEP 491 改了这一点。在教程的 JDK 25 上，单为这个旧限制把所有同步块改成 ReentrantLock，理由已经站不住了。锁上的竞争仍然存在，可以分别测“等锁多久”和“持锁做了多久的 I/O”。
+
+[OpenJDK · JEP 491](https://openjdk.org/jeps/491)

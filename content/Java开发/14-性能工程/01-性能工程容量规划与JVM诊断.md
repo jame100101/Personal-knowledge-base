@@ -97,6 +97,12 @@ jfr summary slow-request.jfr
 - [ ] 能读基础 JFR/线程/堆证据。
 - [ ] 能验证优化收益与回归。
 
+## 诊断命令先问正在运行的 JVM
+
+在自己的练习进程上用 jcmd -l 找到进程号，再用 jcmd 加进程号和 help 查看它实际支持的命令。对具体命令继续查 help，留意影响等级。收集证据时记下 JDK 版本、采样时间和当时的负载，否则两份看似相似的线程信息很难放在一起解释。
+
+[JDK 25 · jcmd](https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html)
+
 ## 参考资料
 
 - [JMH](https://openjdk.org/projects/code-tools/jmh/)

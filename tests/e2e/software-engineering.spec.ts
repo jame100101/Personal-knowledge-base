@@ -16,17 +16,15 @@ test('home, sidebar and course directory follow a beginner learning order', asyn
   ])
   await page.locator(`main a[href="/knowledge/${slugify('软件工程')}"]`).click()
   await expect(page.locator('main h1')).toHaveText('软件工程')
-  const entries = page.locator('.learning-order > a')
+  const entries = page.locator('.map-tree > ul > li > .map-node > a')
   await expect(entries).toHaveCount(10)
   await expect(entries.first()).toContainText('学习路线')
   await expect(entries.last()).toContainText('推荐阅读')
   await expect(entries.nth(1)).toContainText('从一个小功能开始')
   await expect(entries.nth(8)).toContainText('把全过程做一遍')
-  const tree = page
-    .locator('.folder-tree > li')
-    .filter({
-      has: page.locator(`.tree-row > a[href="/knowledge/${slugify('软件工程')}"]`),
-    })
+  const tree = page.locator('.folder-tree > li').filter({
+    has: page.locator(`.tree-row > a[href="/knowledge/${slugify('软件工程')}"]`),
+  })
   await expect(tree.locator(':scope > .tree-children > li').first()).toContainText(
     '学习路线',
   )

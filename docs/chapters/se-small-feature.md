@@ -1,5 +1,7 @@
 # 从一个小功能开始
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/item-1rlxa84/item-1wcd5pp)
+
 ![从一个小功能开始概览：用户问题、功能边界、完成标准、开发流程、小步迭代](../../app/public/images/chapter-overviews/se-small-feature.png)
 
 先看一个按钮背后还需要哪些工作，再把任务拆成能验证的小步；写出代码只是交付过程的一部分。

@@ -1,5 +1,7 @@
 # Spring Boot 与 Web
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/spring-boot-web-0kqgdso)
+
 ![Spring Boot 与 Web概览：启动与配置、自动装配、请求处理链、接口与校验、文件与通信、运行状态观察](../../app/public/images/chapter-overviews/java-boot.png)
 
 先启动并配置服务，再跟踪请求经过容器与控制器的路径，最后完善接口契约和运行状态观察。

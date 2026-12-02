@@ -115,3 +115,9 @@ await expect(page.getByText('保存成功')).toBeVisible()
 
 - [Playwright：自动等待](https://playwright.dev/docs/actionability)
 - [Playwright：支持的语言](https://playwright.dev/docs/languages)
+
+## 为什么看见按钮还点不了？
+
+在自己的练习页让一个加载层暂时覆盖保存按钮。观察 Playwright 的 click 调用日志：它会检查元素是否可见、稳定、可接收事件且启用。再让按钮被禁用，比较等待原因。恢复页面状态后断言“已保存”出现，才能同时验证动作确实可执行、结果也符合预期。
+
+[Playwright · 动作可执行性](https://playwright.dev/docs/actionability)

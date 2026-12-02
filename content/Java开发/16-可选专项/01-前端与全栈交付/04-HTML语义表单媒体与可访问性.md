@@ -96,6 +96,12 @@ form.addEventListener('submit', event => {
 
 先不看答案，用本章示例解释一遍；再改变一个输入或配置，检查实际结果是否符合你的判断。
 
+## 顺着一项表单数据走到 Java 接口
+
+给输入框加上 label、id 和 name。先用 Tab 聚焦，再点标签，确认都是同一个控件。提交后在网络面板里找 name 对应的键，并与 Java 端接收的参数名核对。页面上的“手机号”可以换一种语言，接口字段约定仍然可以保持稳定。
+
+[MDN · 第一个表单](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Your_first_form)
+
 ## 参考资料
 
 - [MDN Structuring content with HTML](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content)

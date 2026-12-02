@@ -109,6 +109,12 @@ class TransferService {
 - [ ] 能选择传播和回滚规则。
 - [ ] 能划清本地事务与远程调用边界。
 
+## 同一条事务方法，从哪里调用才算经过代理？
+
+设有一个 Bean，入口方法通过 this 调用了同一个对象上带 @Transactional 的保存方法。默认代理模式下，这次内部调用不会经过代理拦截。把入口和保存拆成两个 Bean，明确外层无事务，再用数据库写入后抛出运行时异常，观察哪种调用经过事务边界并回滚。
+
+[Spring Framework · 声明式事务](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html)
+
 ## 参考资料
 
 - [Spring AOP](https://docs.spring.io/spring-framework/reference/core/aop.html)

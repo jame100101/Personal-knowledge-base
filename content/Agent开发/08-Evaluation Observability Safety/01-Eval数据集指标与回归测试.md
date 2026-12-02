@@ -126,3 +126,9 @@ flowchart LR
 数据集应覆盖正常任务、边界条件、工具失败、权限差异、长上下文和历史生产事故。每个缺陷修复都加入最小复现 case；固定模型、prompt、工具与环境版本；对非确定输出运行多次并报告均值、分位数和方差；用确定性 grader 检查可程序化事实，再用人工或模型 rubric 评估开放质量。
 
 [AI Agents in Depth 2.0 第 7 章：Agent 的评估](https://bojieli.github.io/ai-agent-book/book/chapter7/)强调评测需要同时考虑模型、Harness、环境、数据集和 rubric；[Anthropic 的 Agent eval 实践](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)也将多轮轨迹、状态变化和最终结果作为核心评测对象。
+
+## 回答说“已经保存”，评测要看哪里？
+
+为“把书加入收藏”准备两个评分项。一个检查测试库里是否多了正确的收藏记录，另一个检查给用户的回复是否准确。构造一个只发成功文案、没有写库的实现，前一项应当失败。让同一题独立运行多次，分开记录偶尔成功与稳定成功。
+
+[Anthropic · Agent 评测](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)

@@ -1,5 +1,7 @@
 # 把需求说清楚
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/item-1rlxa84/item-0428cpe)
+
 ![把需求说清楚概览：用户与场景、问题与目标、验收例子、范围与优先级、变更与反馈](../../app/public/images/chapter-overviews/se-requirements.png)
 
 把“好用一点”变成具体场景和验收例子，再决定本轮做什么、暂时不做什么，以及变化来了如何处理。

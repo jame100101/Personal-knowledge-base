@@ -1,5 +1,7 @@
 # 消息与事件驱动
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/item-1ez3zji)
+
 ![消息与事件驱动概览：消息模型、交付与顺序、幂等消费、积压与死信、Kafka 实践、队列产品对照](../../app/public/images/chapter-overviews/java-messaging.png)
 
 先理解消息交付、顺序和重复，再比较产品；可靠消费与积压治理比只记配置更重要。

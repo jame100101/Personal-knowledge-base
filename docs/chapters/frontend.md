@@ -1,5 +1,7 @@
 # 前端架构
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/item-037mg6f)
+
 ![前端架构概览：网页基础、浏览器与工程、框架入门、组件与架构、路由与数据、质量与交付、项目与选型](../../app/public/images/chapter-overviews/frontend.png)
 
 先做能使用的网页，再理解框架、组件边界和数据流；Vue 与 React 可以先选一条实践，再进行对照。

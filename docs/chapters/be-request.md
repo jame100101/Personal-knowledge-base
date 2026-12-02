@@ -1,5 +1,7 @@
 # 请求与接口基础
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/backend-knowledge/basics-1jkm7b8)
+
 ![请求与接口基础概览：地址与连接、代理与应用、接口契约、错误与分页、幂等请求、并发与连接池](../../app/public/images/chapter-overviews/be-request.png)
 
 先追踪一次请求的来回，再约定接口的输入、结果和错误；最后理解服务如何同时处理多个请求。

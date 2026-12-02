@@ -1,5 +1,7 @@
 # RAG 知识检索
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/knowledge-memory-061rtko/knowledge)
+
 ![RAG 知识检索概览：资料摄取、切分与表示、检索候选、重排与筛选、引用与回答、失败与评测](../../app/public/images/chapter-overviews/agent-rag.png)
 
 先把资料整理成可检索内容，再寻找和排序证据；回答必须能回到来源，没有足够证据时要明确限制。

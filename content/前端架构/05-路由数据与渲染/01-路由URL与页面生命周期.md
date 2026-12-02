@@ -47,3 +47,9 @@ Vue Router 的导航守卫适合登录跳转、离开未保存编辑器的提示
 接着测试四条路径：从首页点击进入、直接粘贴深层地址、刷新、返回上一页。它们分别覆盖客户端导航、服务器入口、初始化和历史恢复。只测试第一条，会漏掉常见的 SPA 回退配置问题。
 
 登录回跳也要校验实际目标。只检查 startsWith('/') 不够，因为 //example.com 在 URL 解析中可能表示另一个主机。使用受控的站内路径集合，或基于当前站点解析并严格比较 origin，再决定是否允许导航。
+
+## 一条可以发给同学的筛选链接
+
+让列表支持同时选两个标签，把地址写成 `?tag=vue&tag=testing`。用 URLSearchParams 的 getAll('tag') 读出两个值，新增一个用 append，替换整组需要弄清 set 会移除同名旧值。把链接复制到一个新标签页；能还原筛选，才能说明这个状态真的存进了 URL。
+
+[MDN · URLSearchParams](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams)

@@ -1,5 +1,7 @@
 # 路由、数据与渲染
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/item-037mg6f/item-1xvc1a4)
+
 ![路由、数据与渲染概览：URL 与导航、页面生命周期、请求与缓存、乐观更新、页面生成、框架边界](../../app/public/images/chapter-overviews/fe-routing.png)
 
 从 URL 和返回行为开始，再理解请求缓存和页面生成位置；框架提供组织方式，业务边界仍需要自己决定。

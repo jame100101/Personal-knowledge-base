@@ -435,6 +435,12 @@ sequenceDiagram
 
 复杂框架替代不了清晰契约。最小可验证系统通常比一次加入所有组件更容易获得稳定成功率。
 
+## 用户批准后怎样接回同一项任务？
+
+把写入操作放在批准之后，在申请批准时保留订单号、拟进行的变更和线程标识。用另一个线程尝试恢复，核对它为什么取不到原检查点。再用原 thread_id 传回批准结果，观察恢复的节点、实际写入和最终回执。这样一条记录能把存储、人工决定与外部效果连起来。
+
+[LangGraph · 中断与恢复](https://docs.langchain.com/oss/python/langgraph/interrupts)
+
 ## 参考资料
 
 - [Anthropic：Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)

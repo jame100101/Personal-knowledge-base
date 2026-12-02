@@ -1,5 +1,7 @@
 # MongoDB 数据模型
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/item-1jyk9pt/mongodb-1i4ohfv)
+
 ![MongoDB 数据模型概览：访问模式、文档结构、嵌入与引用、索引与查询、原子性与事务、选型边界](../../app/public/images/chapter-overviews/java-mongodb.png)
 
 先分析读取和更新方式，再选择嵌入或引用；检查索引、原子性与事务需求，最后判断是否适合当前业务。

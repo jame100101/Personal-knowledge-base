@@ -1,5 +1,7 @@
 # 测试与排错
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/item-1rlxa84/item-03j6xo8)
+
 ![测试与排错概览：验收与测试、测试边界、复现问题、定位原因、修复与回归](../../app/public/images/chapter-overviews/se-testing.png)
 
 从输入和预期结果开始写测试；遇到错误时先稳定复现，再缩小范围，最后用回归测试防止重现。

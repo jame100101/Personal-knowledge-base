@@ -1,5 +1,7 @@
 # 后端知识
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/backend-knowledge)
+
 ![后端知识概览：请求与接口、数据与存储、身份与安全、架构与边界、分布式可靠性、部署与观察、项目与选型](../../app/public/images/chapter-overviews/backend.png)
 
 跟随一次请求进入服务，先掌握数据和权限，再比较架构；分布式方案应由实际问题驱动。

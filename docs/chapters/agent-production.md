@@ -1,5 +1,7 @@
 # Production Agent
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/production-agent)
+
 ![Production Agent概览：用户与任务、成功标准、重试与超时、成本与预算、部署与运维、交付与手册](../../app/public/images/chapter-overviews/agent-production.png)
 
 先定义用户任务和完成标准，再控制失败、时间与成本；运行手册和交付检查同样属于生产能力。

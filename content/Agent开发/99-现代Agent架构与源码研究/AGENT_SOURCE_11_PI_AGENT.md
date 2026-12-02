@@ -4,6 +4,12 @@ pi 的仓库里既有较小的 Agent Core，也有完整 Coding Agent 所需的�
 
 <!-- evidence-update:2026-10-25 -->
 
+## 为什么不能拿任何一段对话继续跑？
+
+在 runAgentLoopContinue 开头可以看到两条输入检查：历史不能为空，最后一条消息也不能是 assistant。用空历史、以 assistant 结尾的历史、带后续工具结果的历史各画一条路径，看看哪两条在调用模型前就返回错误。调用恢复入口时，最后一条消息的角色本身就是输入协议的一部分。
+
+[2026-12-02 核对的 earendil-works/pi 文件](https://github.com/earendil-works/pi/blob/cf9b1ba2afff889d676cfe76a87357bf5478f171/packages/agent/src/agent-loop.ts)
+
 ## 2026-10-25：当前源码入口与阅读练习
 
 本节固定到公开仓库提交 `38ff99177fba21e9c57a670f4e95adcf407c99c7`（提交时间 `2026-10-24T20:48:11Z`）。只对下面列出的文件和机制重新核对；后面的历史长文继续按各自快照阅读，不把新 HEAD 当作全部旧结论的重新验证。

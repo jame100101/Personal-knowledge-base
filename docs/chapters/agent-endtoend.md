@@ -1,5 +1,7 @@
 # 完整 Agent 链路
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/agent-1tkl85v)
+
 ![完整 Agent 链路概览：用户输入、上下文装配、决策与解析、权限与执行、反馈与恢复、证据化交付、架构对照](../../app/public/images/chapter-overviews/agent-endtoend.png)
 
 沿着输入、上下文、决策、执行与结果检查完整系统，再比较不同路线的控制权和适用边界。

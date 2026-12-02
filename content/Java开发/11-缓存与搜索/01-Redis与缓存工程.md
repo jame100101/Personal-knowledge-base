@@ -118,6 +118,12 @@ return loaded;
 - [ ] 能解释复制故障切换的数据窗口。
 - [ ] 能设计穿透、击穿、雪崩和双写一致性方案。
 
+## 给缓存续期前，先看看旧期限还在不在
+
+在练习 Redis 中写入一个键，为它设置过期时间，然后用普通 SET 覆盖同一个键。再查 TTL，会发现覆盖时原有过期时间被移除了。若需求是更新值但沿用旧期限，可查 SET 的 KEEPTTL 选项；若需求是每次续期，最好在同一次写入中明确新期限。
+
+[Redis · EXPIRE](https://redis.io/docs/latest/commands/expire/)
+
 ## 参考资料
 
 - [Redis Data Types](https://redis.io/docs/latest/develop/data-types/)

@@ -44,3 +44,9 @@ Petclinic 的业务比较直观，适合第一次练习读 Spring 应用源码�
 3. 选择一个成功测试和一个失败/安全测试；
 4. 记录 transaction、identity、error、observability 与 deployment boundary；
 5. 输出可定位文件/符号的笔记，不用 stars 代替技术证据。
+
+## 沿着一次查找宠物主人的操作读源码
+
+先在 Petclinic 实际页面里查一位主人，再在固定提交里追踪入口、仓库查询和返回页面。每找到一处，记录它接收的参数以及下一站使用的值。最后换一个查不到的名字，对照成功和空结果走了哪两条路。项目 README 提供启动方式，具体行为要以所选提交的实现和测试为准。
+
+[Spring Petclinic · 示例项目](https://github.com/spring-projects/spring-petclinic)

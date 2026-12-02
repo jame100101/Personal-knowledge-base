@@ -1,5 +1,7 @@
 # 部署与可观测性
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/backend-knowledge/observability-07jjhf8)
+
 ![部署与可观测性概览：日志与指标、请求追踪、目标与告警、部署与迁移、备份与回滚](../../app/public/images/chapter-overviews/be-operations.png)
 
 先定义如何判断服务正常，再用日志、指标和追踪定位问题；发布、数据迁移与恢复需要共同考虑。

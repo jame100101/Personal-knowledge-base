@@ -1,5 +1,7 @@
 # Agent 受控改进
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/agent-evolution)
+
 ![Agent 受控改进概览：失败与证据、改进假设、技能与流程、隔离与评测、版本与回退](../../app/public/images/chapter-overviews/agent-evolution.png)
 
 先收集失败证据，再提出可版本化的技能或流程改动；经过隔离评测后才推广，保留回退路径。

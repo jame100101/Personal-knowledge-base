@@ -1,5 +1,7 @@
 # Memory 记忆管理
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/knowledge-memory-061rtko/memory)
+
 ![Memory 记忆管理概览：信息与价值、短期状态、长期记录、写入与检索、更新与遗忘](../../app/public/images/chapter-overviews/agent-memory.png)
 
 先判断哪些信息值得保存，再区分短期状态和长期记录；记忆需要检索、修正和遗忘，而不只是不断追加。

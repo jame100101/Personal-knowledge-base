@@ -88,6 +88,12 @@ exec java -XX:MaxRAMPercentage=75 -jar "$APP_JAR"
 - [ ] 能区分镜像、容器、卷和网络。
 - [ ] 能计算 Java 容器的堆与非堆预算。
 
+## 为什么运行镜像里可以没有 Maven？
+
+把一次镜像构建分成两段。第一段用构建工具生成 jar，第二段从运行时镜像开始，只用 COPY --from 复制 jar。检查最终镜像中的文件和启动命令。构建阶段能找到的工具，运行阶段不一定有；如果入口脚本还在调用 Maven，正好可以借这个错误找出两个阶段的边界。
+
+[Docker · 多阶段构建](https://docs.docker.com/build/building/multi-stage/)
+
 ## 参考资料
 
 - [Docker Overview](https://docs.docker.com/get-started/docker-overview/)

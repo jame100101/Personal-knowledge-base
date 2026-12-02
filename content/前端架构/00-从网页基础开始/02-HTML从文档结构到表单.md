@@ -128,3 +128,9 @@ HTML 的 required、minlength 等能提供原生约束验证，但不能替代�
 - [MDN：文档与网站结构](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents)
 - [MDN：表单](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Your_first_form)
 - [MDN：布尔属性](https://developer.mozilla.org/en-US/docs/Glossary/Boolean/HTML)
+
+## 点文字也能选中输入框吗？
+
+写一个只有邮箱和提交按钮的表单。让 label 的 for 对应 input 的 id，点击“邮箱”两个字，看焦点是否进入输入框。再给 input 加上 name，观察提交时这个名字怎样变成字段名。前者关联用户看到的说明，后者决定提交数据的键，两者解决不同问题。
+
+[MDN · 第一个表单](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Your_first_form)

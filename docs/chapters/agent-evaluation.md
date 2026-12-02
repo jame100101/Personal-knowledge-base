@@ -1,5 +1,7 @@
 # 评测、观测与安全
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/evaluation-observability-safety)
+
 ![评测、观测与安全概览：任务与数据、指标与基准、追踪与定位、权限与攻击、回归与发布](../../app/public/images/chapter-overviews/agent-evaluation.png)
 
 先定义任务和成功标准，再选择数据、指标和运行证据；将权限与攻击测试纳入回归及发布判断。

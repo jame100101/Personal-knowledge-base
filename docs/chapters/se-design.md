@@ -1,5 +1,7 @@
 # 设计与拆分
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/item-1rlxa84/item-1m87m9y)
+
 ![设计与拆分概览：规则与数据、模块边界、接口约定、结构与流程、取舍与记录](../../app/public/images/chapter-overviews/se-design.png)
 
 先找业务规则和数据的归属，再约定模块怎样协作；用一张图和一条决策记录说明取舍。

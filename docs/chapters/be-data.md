@@ -1,5 +1,7 @@
 # 数据与存储
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/backend-knowledge/item-0ca90kf)
+
 ![数据与存储概览：模型与约束、事务与隔离、索引与查询、数据演进、缓存与搜索、对象存储](../../app/public/images/chapter-overviews/be-data.png)
 
 先用模型、约束和事务守住正确性，再根据访问方式理解索引与演进；缓存、搜索和对象存储各有职责。

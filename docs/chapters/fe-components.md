@@ -1,5 +1,7 @@
 # 组件与架构设计
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/item-037mg6f/item-1phgo2c)
+
 ![组件与架构设计概览：组件职责、状态归属、共享与复用、目录分层、设计系统、规模与边界](../../app/public/images/chapter-overviews/fe-components.png)
 
 先判断一个组件负责什么、状态应该放在哪里，再考虑复用、目录分层和跨团队组织；规模化方案按需要引入。

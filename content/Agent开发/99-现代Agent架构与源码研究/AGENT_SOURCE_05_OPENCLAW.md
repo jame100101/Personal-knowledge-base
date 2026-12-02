@@ -4,6 +4,12 @@ OpenClaw 的入口、会话与运行时分工较多。先选一条消息，看�
 
 <!-- evidence-update:2026-10-25 -->
 
+## 按一条消息的去向选源码目录
+
+先在维护者的 Runtime Layout 表中找到 embedded-agent-runner，再找到 sessions。前者组织尝试、模型参数和对话记录衔接，后者包含会话持久化和资源加载的入口。如果你想知道“重开后怎么找回会话”，就沿 sessions 的管理器读；要查一次模型尝试如何组装，再回到运行循环。
+
+[2026-12-02 核对的 openclaw/openclaw 文件](https://github.com/openclaw/openclaw/blob/4d4bb2189b67f0f1267fe0b3c595bc345efac18b/docs/agent-runtime-architecture.md)
+
 ## 2026-10-25：当前源码入口与阅读练习
 
 本节固定到公开仓库提交 `233c8b629a383ac2473e9aa5894d6cfe312860c9`（提交时间 `2026-10-25T06:10:39Z`）。只对下面列出的文件和机制重新核对；后面的历史长文继续按各自快照阅读，不把新 HEAD 当作全部旧结论的重新验证。

@@ -67,3 +67,9 @@ Hermes 当前的 micro-compaction 提供了一个很直观的反例：它把压�
 
 - [Hermes：micro-compaction 的成本与限制（固定提交）](https://github.com/NousResearch/hermes-agent/blob/4ea8d23cc9f527332ccb1d55359b27741b6ea51b/website/docs/developer-guide/micro-compaction.md)
 - [Pydantic AI：持久执行与存储的区别（固定提交）](https://github.com/pydantic/pydantic-ai/blob/4ee11516b5be6b767654304ec8fe346b81369597/docs/durable_execution/overview.md)
+
+## 压缩之后，还能接着做上一步吗？
+
+设想读者要求“只查公开文章，并保留原链接”。把一段长对话压成摘要后，开一个只看摘要的新回合，要求它继续工作。核对它还记不记得范围、已查过的文档、失败过的关键词和待确认的问题。若链接丢了，把引用 ID 单独保留，再比较下一轮能否回到原文。
+
+[Anthropic · 上下文工程](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)

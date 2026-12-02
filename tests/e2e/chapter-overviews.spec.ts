@@ -9,40 +9,31 @@ for (const id of [
   'agent-browser',
 ]) {
   const chapter = chapters.find((item) => item.id === id)!
-  test(`chapter overview, route and image: ${id}`, async ({ page }) => {
+  test('explore and read a section from ' + id, async ({ page }) => {
     await page.goto('/knowledge/' + chapter.key.split('/').map(slugify).join('/'))
-    const overview = page.locator('.chapter-overview')
-    await expect(overview).toContainText(chapter.summary)
-    await expect(overview.locator('img')).toHaveAttribute('src', chapter.image)
-    await expect
-      .poll(() =>
-        overview.locator('img').evaluate((img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0),
-      )
-      .toBe(true)
-    const diagram = overview.locator('svg.flowchart')
-    await expect(diagram).toBeVisible()
-    for (const label of chapter.modules) await expect(diagram).toContainText(label)
-    await overview.locator('.mermaid-open-button').click()
-    await expect(page.getByRole('dialog')).toBeVisible()
-    await page.keyboard.press('Escape')
-    await expect(page.getByRole('dialog')).not.toBeVisible()
+    const map = page.locator('.chapter-overview')
+    await expect(map).toContainText(chapter.summary)
+    await map.getByRole('button', { name: '全部展开' }).click()
+    const section = map.locator('.map-sections li a').first()
+    await expect(section).toBeVisible()
+    await map.getByRole('button', { name: '收起分支' }).click()
+    await expect(map.locator('.map-sections')).toHaveCount(0)
     await page.setViewportSize({ width: 390, height: 844 })
-    await expect
-      .poll(() =>
-        page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
-      )
-      .toBe(true)
+    const first = map.locator('.map-node button').first()
+    await first.click()
+    await expect(first).toHaveAttribute('aria-expanded', 'true')
+    await map.getByRole('button', { name: '放大', exact: true }).click()
+    await expect(map.getByRole('button', { name: '恢复原始大小' })).toHaveText('125%')
+    await map.getByRole('button', { name: '全部展开' }).click()
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+    ).toBe(true)
+    const preview = map.getByRole('button', { name: /^预览小节/ }).first()
+    await preview.click()
+    await expect(map.locator('.map-preview').first()).toHaveText(/.+/)
+    const text = await section.innerText()
+    await section.click()
+    await expect(page.locator('.article-body :target')).toHaveText(text)
+    await expect(page.locator('.markdown-body')).toHaveCount(1)
   })
 }
-
-test('chapter introduction appears on its first article without changing article headings', async ({
-  page,
-}) => {
-  await page.goto('/knowledge/' + slugify('软件工程'))
-  await page.locator('.learning-order > a').first().click()
-  await expect(page.locator('.chapter-overview')).toHaveCount(1)
-  await expect(page.locator('.markdown-body')).toHaveCount(1)
-  await expect(page.locator('.markdown-body h1')).toContainText('软件工程学习路线')
-  await page.locator('.document-nav .next').click()
-  await expect(page.locator('.chapter-overview')).toHaveCount(0)
-})

@@ -54,6 +54,12 @@ Architecture Decision Record 记录一次重要决策的背景、选项、选择
 
 交付不只是框图。补上接口契约、数据表、状态机、权限、失败恢复、指标、部署与回滚。再找一个同学只读你的文档，能否复现“重复下单”“数据库超时”“消息重复”三种情况？如果读者只能运行成功路径，设计还没有讲完。
 
+## 给一次拆服务决定写下反悔条件
+
+订单量增长时，先把观察到的瓶颈写进决策记录，例如慢在查询还是慢在外部支付。写出当前选择、要付出的维护成本，以及哪种测量结果会让你重开讨论。交接时让另一位同学只凭这页记录说明当初为什么没有拆分，据此找出还缺哪条证据。
+
+[ADR 开源示例与模板](https://github.com/joelparkerhenderson/architecture-decision-record)
+
 ## 参考资料
 
 - [AWS：Architecture Decision Records](https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/introduction.html)

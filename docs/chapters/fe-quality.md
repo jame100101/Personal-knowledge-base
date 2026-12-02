@@ -1,5 +1,7 @@
 # 前端质量与交付
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/item-037mg6f/safety-shipping-1bcrywp)
+
 ![前端质量与交付概览：表单与校验、身份与权限、任务与测试、性能与资源、部署与回滚](../../app/public/images/chapter-overviews/fe-quality.png)
 
 先保证用户能正确完成操作，再检查权限边界、回归测试和性能；构建成功后仍要验证真实部署。

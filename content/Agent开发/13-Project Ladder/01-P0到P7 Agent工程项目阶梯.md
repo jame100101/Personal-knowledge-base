@@ -46,3 +46,9 @@
 
 - [Agents SDK：运行循环（固定提交）](https://github.com/openai/openai-agents-python/blob/0dc4cf152bff1f50bdc0e41f28808563406545b2/docs/running_agents.md)
 - [Pydantic AI：持久执行（固定提交）](https://github.com/pydantic/pydantic-ai/blob/4ee11516b5be6b767654304ec8fe346b81369597/docs/durable_execution/overview.md)
+
+## 让每一级项目多交一份可以重播的证据
+
+从只读问答开始，保存一次成功和一次查无资料的执行记录。下一阶段加上工具，再用原来的题重跑，记录多出的调用有没有改善答案。Hello-Agents 提供由基础到应用的学习材料；在自己的作品集中，每升一级都放入固定输入、预期结果和可重复的验收方式。
+
+[Datawhale · Hello-Agents](https://github.com/datawhalechina/hello-agents) [Anthropic · Agent 评测](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)

@@ -1,5 +1,7 @@
 # 模型后训练
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/model-post-training)
+
 ![模型后训练概览：工程与训练、轨迹与数据、环境与任务、奖励与反馈、训练与评测、适用边界](../../app/public/images/chapter-overviews/agent-training.png)
 
 先区分应用工程改进与模型参数训练，再认识轨迹、环境和奖励；这是可选高级方向，需要独立评测和数据治理。

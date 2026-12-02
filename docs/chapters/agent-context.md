@@ -1,5 +1,7 @@
 # Context Engineering
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development/context-engineering)
+
 ![Context Engineering概览：本轮可见信息、多源状态、装配与清单、预算与压缩、按需检索、信任边界](../../app/public/images/chapter-overviews/agent-context.png)
 
 先看模型本轮实际收到什么，再按任务装配上下文；预算、检索与压缩都不能混淆可信指令和不可信材料。

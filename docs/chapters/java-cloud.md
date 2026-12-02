@@ -1,5 +1,7 @@
 # 云原生与可观测性
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/devops-observability-0uloc90)
+
 ![云原生与可观测性概览：镜像与容器、工作负载编排、网络与配置、持续交付、迁移与回滚、遥测与响应](../../app/public/images/chapter-overviews/java-cloud.png)
 
 先把服务打包成可重复运行的镜像，再学习编排和交付；上线后用遥测、目标与故障响应维持可用性。

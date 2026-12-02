@@ -1,5 +1,7 @@
 # React 从入门到原理
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/item-037mg6f/react-0q1qijg)
+
 ![React 从入门到原理概览：JSX 与组件、状态快照、Hooks 与 Effect、清理与竞态、状态组织、渲染与提交](../../app/public/images/chapter-overviews/fe-react.png)
 
 先理解 JSX、组件和状态快照，再处理外部同步与复杂状态；最后区分渲染、提交和浏览器绘制。

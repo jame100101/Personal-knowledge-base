@@ -4,6 +4,12 @@ Grok Build 的研究重点是编码任务怎样被执行：消息进入后，模
 
 <!-- evidence-update:2026-10-25 -->
 
+## 从一次调度记录读出两个版本
+
+在 occurrence_journal.rs 找到 ScheduledOccurrenceVersions。它分别保存 fire 和 removal 的版本，并通过 try_new 检查输入。读调度日志时可以先问“哪次触发”和“哪次移除”分别对应什么记录，再沿版本检查追到调用者。这条证据只覆盖调度子系统，不能据此推断其他工具都用同一种日志。
+
+[2026-12-02 核对的 xai-org/grok-build 文件](https://github.com/xai-org/grok-build/blob/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/crates/codegen/xai-grok-tools/src/implementations/grok_build/scheduler/occurrence_journal.rs)
+
 ## 2026-10-25：当前源码入口与阅读练习
 
 本节固定到公开仓库提交 `2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8`（提交时间 `2026-09-29T16:57:09Z`）。只对下面列出的文件和机制重新核对；后面的历史长文继续按各自快照阅读，不把新 HEAD 当作全部旧结论的重新验证。

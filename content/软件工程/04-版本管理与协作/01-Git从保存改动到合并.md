@@ -65,3 +65,9 @@ git log --oneline --graph --all
 
 - [Pro Git 中文版](https://git-scm.com/book/zh/v2)
 - [Software Carpentry：Git 入门练习](https://swcarpentry.github.io/git-novice/)
+
+## 在提交图上找共同起点
+
+找一个已经合并的练习分支，用 `git log --graph --oneline --all` 找到分叉处。沿两个父结点读一遍合并提交，再比较两条线各自改了什么。这样比较容易理解为什么切换分支后文件会变，以及为什么同一行在两边都改动时需要人决定如何合并。
+
+[MIT Missing Semester · Git](https://missing.csail.mit.edu/2020/version-control/)

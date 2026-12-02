@@ -1,5 +1,7 @@
 # 浏览器与工程基础
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/item-037mg6f/browser-basics-0uvtdt2)
+
 ![浏览器与工程基础概览：渲染过程、事件循环、语义与布局、键盘与无障碍、类型与模块、构建与发布](../../app/public/images/chapter-overviews/fe-browser.png)
 
 先理解浏览器怎样显示页面和处理任务，再把语义、布局、无障碍与构建工具接起来。

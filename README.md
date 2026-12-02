@@ -246,7 +246,7 @@ npm run content:verify-software-engineering
 
 ## 章节概览与学习路线
 
-每章配有蓝白风格概括图、可编辑的 Mermaid 学习路线和按学习顺序排列的原文链接。路线表示推荐阅读顺序；可选专项按需要选择。
+网站的章节页使用交互导图。点标题进入子章节或文章，点箭头可以查看文章摘要和小节。每个有正文段落的小节都能就地预览，点小节标题即可跳到原文。文章页也能打开同章导图。GitHub 文档保留可离线查看的概括图、Mermaid 路线和原文链接。
 
 从[全部 71 个章节概览](docs/chapters/README.md)进入，也可以直接选择主栏目：
 
@@ -258,3 +258,5 @@ npm run content:verify-software-engineering
 - [Agent 开发](docs/chapters/agent.md)
 
 修改章节元数据后运行 `node scripts/build-chapter-overviews.mjs` 更新文档，再运行 `node scripts/validate-chapter-overviews.mjs` 检查覆盖范围、链接和图片。
+
+[2026-12-02 课程更新范围与核对依据](docs/KNOWLEDGE_REVIEW_2026-12-02.md)

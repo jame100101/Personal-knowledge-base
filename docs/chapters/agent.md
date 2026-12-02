@@ -1,5 +1,7 @@
 # Agent 开发
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/agent-development)
+
 ![Agent 开发概览：适用边界、行动循环、上下文与工具、知识与记忆、运行支撑、评测与交付、进阶与研究](../../app/public/images/chapter-overviews/agent.png)
 
 先构建能观察、行动和停止的最小 Agent，再补齐上下文、工具、检索与运行支撑；评测和生产交付之后再按需进入高级方向。

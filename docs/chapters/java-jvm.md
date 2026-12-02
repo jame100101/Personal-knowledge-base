@@ -1,5 +1,7 @@
 # JVM 与并发
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development/jvm-1lhzd3v)
+
 ![JVM 与并发概览：类加载与内存、垃圾收集、线程与任务、可见性与同步、锁与原子操作、线程池与异步、诊断与版本边界](../../app/public/images/chapter-overviews/java-jvm.png)
 
 先理解代码怎样运行和使用内存，再处理线程协作与可见性；高级并发能力要结合项目使用的 JDK 版本。

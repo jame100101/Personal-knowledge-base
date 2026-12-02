@@ -1,5 +1,7 @@
 # Java 开发
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/java-development)
+
 ![Java 开发概览：语言与核心库、工程与数据、Spring 与 Web、测试与安全、架构与集成、性能与运维、项目与选修](../../app/public/images/chapter-overviews/java.png)
 
 先用 Java 写出并运行小程序，再建立工程、数据与 Web 服务能力；有了可维护的服务后，再深入并发、性能和分布式。

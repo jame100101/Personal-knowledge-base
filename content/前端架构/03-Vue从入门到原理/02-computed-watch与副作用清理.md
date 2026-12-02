@@ -89,3 +89,9 @@ Vue 3.5+ 的 onWatcherCleanup 要在同步执行阶段调用，不能先 await �
 2026-10-25 查阅。下面的链接支持本节的机制说明；练习场景和选型建议是本教程的教学设计。
 
 - [Vue Watchers：两种清理注册方式及限制](https://vuejs.org/guide/essentials/watchers.html#side-effect-cleanup)
+
+## 筛选结果适合放在哪儿？
+
+文章列表和搜索词已经是响应式数据时，可以用 computed 直接得到可见文章。重复读取同一份结果，依赖没变时会使用缓存。若 getter 里只读 Date.now()，时间过去并不会触发重新计算，因为它没有响应式依赖。把网络请求等副作用放到单独的监听逻辑里，筛选函数就更容易测试。
+
+[Vue · 计算属性](https://vuejs.org/guide/essentials/computed.html)

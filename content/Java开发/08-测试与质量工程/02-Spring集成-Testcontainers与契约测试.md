@@ -99,6 +99,12 @@ class OrderRepositoryIT {
 - [ ] 能隔离数据。
 - [ ] 能管理契约兼容性。
 
+## 把依赖数据库的断言放到真实引擎上
+
+假设查询用了 PostgreSQL 特有的语法，内存数据库的绿灯很难说明上线后也能工作。测试里启动一个版本与部署目标匹配的 PostgreSQL 容器，运行应用的迁移，再通过仓库接口写入并读回一行。这样一条小测试就同时覆盖了 SQL、字段映射和迁移之间的约定。
+
+[Testcontainers for Java · 数据库测试](https://java.testcontainers.org/modules/databases/postgres/)
+
 ## 参考资料
 
 - [Testcontainers for Java](https://java.testcontainers.org/)

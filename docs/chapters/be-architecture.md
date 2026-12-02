@@ -1,5 +1,7 @@
 # 常见后端架构
 
+[打开本章交互导图](https://knowledge.damnatiox.com/knowledge/backend-knowledge/backend-0jp71xf)
+
 ![常见后端架构概览：分层与职责、模块化单体、领域与依赖、微服务治理、事件与读写、部署与组合](../../app/public/images/chapter-overviews/be-architecture.png)
 
 先建立职责边界，再比较不同架构解决的问题和额外成本；这些方案不是必须逐级升级的一条产品路线。
