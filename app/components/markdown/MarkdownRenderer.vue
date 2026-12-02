@@ -4,7 +4,11 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { lockBodyScroll } from '~/utils/scroll-lock'
 import { renderMarkdown } from '~/utils/markdown'
 
-const props = defineProps<{ source: string; diagramOnly?: boolean }>()
+const props = defineProps<{
+  source: string
+  diagramOnly?: boolean
+  followFragment?: boolean
+}>()
 const root = ref<HTMLElement>()
 const viewerDialog = ref<HTMLElement>()
 const rendered = computed(() => renderMarkdown(props.source))
@@ -209,6 +213,36 @@ function enhanceCodeGroups() {
   })
 }
 
+let initialFragment = ''
+let fragmentInput: AbortController | undefined
+let fragmentFrame = 0
+
+// Hydration can replace the heading the browser first scrolled to, and rendering
+// diagrams can move it again. Respect the reader as soon as they start navigating.
+function alignInitialFragment() {
+  if (
+    !initialFragment ||
+    fragmentInput?.signal.aborted ||
+    window.location.hash !== initialFragment
+  )
+    return
+  cancelAnimationFrame(fragmentFrame)
+  fragmentFrame = requestAnimationFrame(() => {
+    if (fragmentInput?.signal.aborted || window.location.hash !== initialFragment)
+      return
+    const heading = document.getElementById(initialFragment.slice(1))
+    if (
+      !heading ||
+      !root.value?.contains(heading) ||
+      !heading.matches('h2,h3,h4,h5,h6')
+    )
+      return
+    heading.tabIndex = -1
+    heading.focus({ preventScroll: true })
+    heading.scrollIntoView({ block: 'start', behavior: 'instant' })
+  })
+}
+
 async function enhance() {
   await nextTick()
   if (!root.value) return
@@ -283,6 +317,7 @@ async function enhance() {
     await mermaid.run({ nodes: [...nodes], suppressErrors: true })
     nodes.forEach(prepareDiagram)
   }
+  alignInitialFragment()
 }
 
 function openDiagram(node: HTMLElement) {
@@ -390,10 +425,24 @@ function handleViewerKeydown(event: KeyboardEvent) {
 }
 
 onMounted(() => {
+  if (props.followFragment && window.location.hash) {
+    initialFragment = window.location.hash
+    fragmentInput = new AbortController()
+    for (const event of ['pointerdown', 'wheel', 'touchstart', 'keydown']) {
+      window.addEventListener(event, () => fragmentInput?.abort(), {
+        signal: fragmentInput.signal,
+        passive: true,
+        capture: true,
+      })
+    }
+    onNuxtReady(alignInitialFragment)
+  }
   enhance()
   window.addEventListener('keydown', handleViewerKeydown)
 })
 onBeforeUnmount(() => {
+  fragmentInput?.abort()
+  if (fragmentFrame) cancelAnimationFrame(fragmentFrame)
   window.removeEventListener('keydown', handleViewerKeydown)
   if (viewerOpen.value) closeViewer()
   copyTimers.forEach(clearTimeout)

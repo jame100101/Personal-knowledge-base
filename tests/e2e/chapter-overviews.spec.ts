@@ -32,8 +32,22 @@ for (const id of [
     await preview.click()
     await expect(map.locator('.map-preview').first()).toHaveText(/.+/)
     const text = await section.innerText()
+    const href = await section.getAttribute('href')
     await section.click()
-    await expect(page.locator('.article-body :target')).toHaveText(text)
+    await expect(page).toHaveURL((url) => url.pathname + url.hash === href)
+    await expect(page.locator('.article-body :focus')).toHaveText(text)
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const heading = document.getElementById(location.hash.slice(1))
+          const top = heading?.getBoundingClientRect().top ?? -1
+          const headerBottom =
+            document.querySelector('.mobile-header')?.getBoundingClientRect().bottom ??
+            0
+          return top >= headerBottom && top < innerHeight
+        }),
+      )
+      .toBe(true)
     await expect(page.locator('.markdown-body')).toHaveCount(1)
   })
 }

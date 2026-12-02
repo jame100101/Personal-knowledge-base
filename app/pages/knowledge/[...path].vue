@@ -127,7 +127,7 @@ useHead(() => ({
         :current="document.id"
       />
       <div id="article-body" class="article-body" tabindex="-1">
-        <MarkdownRenderer :source="document.content" />
+        <MarkdownRenderer :key="document.id" :source="document.content" follow-fragment />
       </div>
       <nav class="document-nav">
         <NuxtLink v-if="previous" :to="documentPublicPath(previous, folders)">
