@@ -394,10 +394,11 @@ header input {
   padding: 8px 0;
 }
 .search-areas {
+  flex-shrink: 0;
   display: flex;
   gap: 6px;
   overflow-x: auto;
-  padding: 10px 18px 2px;
+  padding: 10px 18px 6px;
   scrollbar-width: none;
 }
 .search-areas::-webkit-scrollbar {
@@ -425,6 +426,7 @@ header input {
   font-weight: 600;
 }
 .search-filters {
+  flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -441,6 +443,7 @@ header input {
   min-height: 36px;
 }
 .search-help {
+  flex-shrink: 0;
   margin: 8px 18px 4px;
   font-size: 12px;
   color: var(--kb-text-subtle);
